@@ -2,8 +2,10 @@ export interface ExperienceItem {
   role: string;
   company: string;
   companyUrl: string;
+  status: 'Full-time' | 'Intern';
   period: string;
   highlights: string[];
+  certificatePath?: string;
   current?: boolean;
 }
 
@@ -23,6 +25,7 @@ export interface SkillGroup {
 export const VTAG_COMPANY = {
   name: 'VTAG Software Solutions LLP',
   url: 'https://vtagsoftware.com/',
+  logoPath: './company logo.png',
 };
 
 export const PROFILE = {
@@ -46,6 +49,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'Technical Lead – AI',
     company: VTAG_COMPANY.name,
     companyUrl: VTAG_COMPANY.url,
+    status: 'Full-time',
     period: 'Jul 2026 – Present',
     current: true,
     highlights: [
@@ -58,7 +62,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'Web Developer Intern',
     company: VTAG_COMPANY.name,
     companyUrl: VTAG_COMPANY.url,
+    status: 'Intern',
     period: 'Dec 2025 – Jun 2026',
+    certificatePath: './certificates/intenship certificate .pdf',
     highlights: [
       'Developed REST and GraphQL endpoints, Prisma/PostgreSQL schema migrations, and reusable frontend UI modules.',
       'Supported containerized staging verification and cloud deployment workflows across the SDLC.',
@@ -82,7 +88,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'backend',
     category: 'Backend',
-    skills: ['Node.js', 'NestJS', 'Fastify', 'Python', 'FastAPI', 'Flask', 'Java', 'Spring Data JPA', 'PostgreSQL', 'Prisma ORM', 'Redis'],
+    skills: ['Node.js', 'NestJS', 'Fastify', 'Python', 'FastAPI', 'Flask', 'Java', 'Spring Data JPA', 'PostgreSQL', 'MySQL', 'Prisma ORM', 'Redis'],
   },
   {
     id: 'ai-rag',

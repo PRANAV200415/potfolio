@@ -22,9 +22,9 @@ export interface Certificate {
 export const CERTIFICATES: Certificate[] = [
   {
     id: 'nptel-java',
-    title: 'Programming in Java (12-week, 61%)',
+    title: 'Programming in Java (12-week)',
     issuer: 'NPTEL',
-    issuerIcon: './certificates/issued icon/NPETL.jpeg',
+    issuerIcon: './certificates/issued icon/NPTEL.jpeg',
     issuedDate: 'Jan–Apr 2024',
     category: 'Backend & CS',
     skills: ['Java', 'OOP', 'Core Programming'],

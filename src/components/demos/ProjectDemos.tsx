@@ -457,55 +457,83 @@ function NyayaSetuDemo() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-          <label className="text-xs font-semibold tracking-wide text-slate-600 uppercase">
-            Select Preset Legal Query
-            <select
-              value={selectedId}
-              onChange={(e) => setSelectedId(e.target.value)}
-              className="mt-1.5 block w-full rounded-xl border border-slate-200 bg-[#F6F8FC] px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-[#3730A3] focus:outline-none sm:w-[430px]"
-            >
-              {LEGAL_PRESETS.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.question}
-                </option>
-              ))}
-            </select>
-          </label>
+      {/* Full-width dropdown row above Run Query so text never truncates */}
+      <div className="space-y-3">
+        <label className="block text-xs font-semibold tracking-wide text-[#475569] uppercase">
+          Select Preset Legal Query
+          <select
+            value={selectedId}
+            onChange={(e) => setSelectedId(e.target.value)}
+            className="mt-1.5 block w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-sm font-medium text-[#111827] focus:border-[#4338CA] focus:outline-none"
+          >
+            {LEGAL_PRESETS.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.question}
+              </option>
+            ))}
+          </select>
+        </label>
 
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             ref={queryBtnRef}
             type="button"
             onClick={handleRunQuery}
             disabled={isRetrieving}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#3730A3] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-900 active:scale-[0.99] disabled:opacity-60"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#4338CA] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#3730A3] active:scale-[0.99] disabled:opacity-60"
           >
             <Play className="h-3.5 w-3.5" />
             {isRetrieving ? 'Retrieving FAISS...' : 'Run Query'}
           </button>
-        </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-end">
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold text-[#059669]">
-            Sentence-BERT · FAISS · {preset.mysqlFactRef} · Ollama
+          <span className="rounded-full border border-[#99F6E4] bg-[#F0FDFA] px-3 py-1 font-mono text-xs font-semibold text-[#0F766E]">
+            Angular · Flask · Sentence-BERT · FAISS · {preset.mysqlFactRef} · Ollama
           </span>
         </div>
       </div>
 
-      {/* Evaluated Benchmark Strip (BM25 vs FAISS) */}
-      <div className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-[#F6F8FC] p-3 text-xs sm:grid-cols-3">
-        <div className="rounded-lg bg-white px-3 py-2">
-          <span className="font-bold text-slate-500 uppercase">Accuracy@1: </span>
-          <span className="font-mono font-semibold text-slate-900">BM25 0.00 vs FAISS 0.40</span>
+      {/* Evaluated Benchmark Strip (BM25 vs FAISS) with Color Legend */}
+      <div className="space-y-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <span className="font-semibold text-[#475569]">
+            Evaluated Retrieval Benchmark (BM25 vs. FAISS)
+          </span>
+          <span className="inline-flex items-center gap-3 text-[11px] font-medium">
+            <span className="inline-flex items-center gap-1 text-[#475569]">
+              <span className="h-2 w-2 rounded-full bg-[#64748B]" />
+              BM25
+            </span>
+            <span className="inline-flex items-center gap-1 text-[#0F766E]">
+              <span className="h-2 w-2 rounded-full bg-[#0F766E]" />
+              FAISS
+            </span>
+          </span>
         </div>
-        <div className="rounded-lg bg-white px-3 py-2">
-          <span className="font-bold text-slate-500 uppercase">Precision: </span>
-          <span className="font-mono font-semibold text-slate-900">BM25 0.62 vs FAISS 0.81</span>
-        </div>
-        <div className="rounded-lg bg-white px-3 py-2">
-          <span className="font-bold text-slate-500 uppercase">Recall: </span>
-          <span className="font-mono font-semibold text-slate-900">BM25 0.55 vs FAISS 0.76</span>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="rounded-lg bg-white px-3 py-2">
+            <span className="font-bold text-[#475569] uppercase">Accuracy@1: </span>
+            <span className="font-mono font-semibold tabular-nums">
+              <span className="text-[#475569]">0.00</span>{' '}
+              <span className="text-[#94A3B8]">vs</span>{' '}
+              <span className="text-[#0F766E]">0.40</span>
+            </span>
+          </div>
+          <div className="rounded-lg bg-white px-3 py-2">
+            <span className="font-bold text-[#475569] uppercase">Precision: </span>
+            <span className="font-mono font-semibold tabular-nums">
+              <span className="text-[#475569]">0.62</span>{' '}
+              <span className="text-[#94A3B8]">vs</span>{' '}
+              <span className="text-[#0F766E]">0.81</span>
+            </span>
+          </div>
+          <div className="rounded-lg bg-white px-3 py-2">
+            <span className="font-bold text-[#475569] uppercase">Recall: </span>
+            <span className="font-mono font-semibold tabular-nums">
+              <span className="text-[#475569]">0.55</span>{' '}
+              <span className="text-[#94A3B8]">vs</span>{' '}
+              <span className="text-[#0F766E]">0.76</span>
+            </span>
+          </div>
         </div>
       </div>
 
@@ -823,7 +851,8 @@ function RealEstateDemo() {
               <div className="text-xs font-semibold uppercase opacity-80">{plan.name}</div>
               <div className="mt-1 text-lg font-bold">{plan.price}</div>
               <div className="mt-1.5 text-xs opacity-85">
-                {plan.quota} Listings · {plan.spotlights} Spotlight Slots
+                {plan.quota} Listings · {plan.spotlights}{' '}
+                {plan.spotlights === 1 ? 'Spotlight Slot' : 'Spotlight Slots'}
               </div>
             </button>
           );
@@ -1050,9 +1079,9 @@ export function ProjectDemoRunner({ slug }: { slug: string }) {
             Live Interactive Preset Demo (Client-Side Simulation)
           </h2>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-900">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1 text-[11px] font-semibold text-[#B45309]">
           <Terminal className="h-3 w-3 shrink-0" />
-          Client-side preset walkthrough — not connected to live enterprise production systems
+          Client-side preset walkthrough — not connected to live production systems
         </span>
       </div>
 

@@ -19,7 +19,8 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
               src={encodeURI(certificate.issuerIcon)}
               alt={certificate.issuer}
               className="h-full w-full object-contain"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
             />
           </div>
 

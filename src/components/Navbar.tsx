@@ -57,16 +57,20 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-[#FFFFFF]">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1180px] items-center justify-between px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3 sm:gap-4">
           <Link
             to="/"
             className="flex items-center gap-2.5 text-[#111827] transition-opacity hover:opacity-80"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#4338CA] font-mono text-xs font-semibold tracking-wider text-white">
-              {PROFILE.initials}
-            </span>
+            <img
+              src="./icon.jpg"
+              alt="Pranav Santosh Rao"
+              loading="eager"
+              decoding="sync"
+              className="h-9 w-9 rounded-lg border border-[#E2E8F0] bg-white object-contain p-0.5"
+            />
             <span className="text-sm font-semibold tracking-tight text-[#111827]">
               {PROFILE.name}
             </span>
@@ -75,7 +79,7 @@ export function Navbar() {
           {!isHome && (
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#64748B] transition-colors hover:text-[#111827]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#475569] transition-colors hover:text-[#111827]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back
@@ -99,7 +103,7 @@ export function Navbar() {
                     className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors ${
                       isActive
                         ? 'bg-[#EEF2FF] font-semibold text-[#4338CA]'
-                        : 'text-[#64748B] hover:text-[#111827]'
+                        : 'text-[#475569] hover:text-[#111827]'
                     }`}
                   >
                     {sec.label}
@@ -112,7 +116,7 @@ export function Navbar() {
           <a
             href={PROFILE.resumePath}
             download="Pranav_Santosh_Rao_Resume.pdf"
-            className="hidden items-center rounded-md bg-[#4338CA] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#3730A3] sm:inline-flex"
+            className="hidden min-h-[40px] items-center rounded-md bg-[#4338CA] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#3730A3] sm:inline-flex"
           >
             Download Resume
           </a>
@@ -123,9 +127,9 @@ export function Navbar() {
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] transition-colors hover:bg-[#F8FAFC] md:hidden"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[#111827] transition-colors hover:bg-[#F8FAFC] md:hidden"
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           )}
         </div>
@@ -133,7 +137,7 @@ export function Navbar() {
 
       {/* Responsive Mobile Navigation Drawer */}
       {isHome && mobileOpen && (
-        <div className="border-t border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 md:hidden">
+        <div className="border-t border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3 md:hidden">
           <nav aria-label="Mobile sections" className="flex flex-col gap-1">
             {NAV_SECTIONS.map((sec) => {
               const isActive = activeSection === sec.id;
@@ -142,22 +146,22 @@ export function Navbar() {
                   key={sec.id}
                   type="button"
                   onClick={() => scrollToSection(sec.id)}
-                  className={`flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-colors ${
+                  className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-[#EEF2FF] font-semibold text-[#4338CA]'
-                      : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#111827]'
+                      : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#111827]'
                   }`}
                 >
                   <span>{sec.label}</span>
                 </button>
               );
             })}
-            <div className="mt-2 border-t border-[#E5E7EB] pt-2">
+            <div className="mt-2 border-t border-[#E2E8F0] pt-2">
               <a
                 href={PROFILE.resumePath}
                 download="Pranav_Santosh_Rao_Resume.pdf"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center rounded-md bg-[#4338CA] px-3 py-2 text-xs font-semibold text-white"
+                className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#4338CA] px-3 py-2 text-xs font-semibold text-white"
               >
                 Download Resume
               </a>

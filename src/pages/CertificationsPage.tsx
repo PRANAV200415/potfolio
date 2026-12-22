@@ -28,7 +28,7 @@ export function CertificationsPage() {
       : CERTIFICATES.filter((c) => c.category === activeFilter);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-[1180px] px-4 py-12 sm:px-6 sm:py-16">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <Link

@@ -57,14 +57,14 @@ function AnimatedRoutes() {
 export function App() {
   return (
     <HashRouter>
-      <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#F8FAFC] text-[#111827]">
+      <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F8FAFC] text-[#111827]">
         <Navbar />
         <AnimatedRoutes />
         <footer
           id="footer"
           className="scroll-mt-24 border-t border-[#E5E7EB] bg-[#FFFFFF] py-10"
         >
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               <div>
                 <div className="text-sm font-semibold text-[#111827]">

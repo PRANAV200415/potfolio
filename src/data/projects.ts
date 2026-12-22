@@ -64,6 +64,7 @@ export interface ProjectMeta {
   companyName?: string;
   companyUrl?: string;
   roleScopeBadge?: string;
+  milestoneBadge?: string;
   contribution?: string;
   skillsShowcased: string[];
   timeframe: string;
@@ -155,7 +156,7 @@ export const PROJECTS: ProjectMeta[] = [
     summary:
       'Citation-grounded GST operational intelligence, scraped statutory corpus ingestion, and litigation workflow support.',
     problem:
-      'Tax practitioners lose hours digging through scattered CBIC circulars, notifications, and procedural rules (e.g. Form ITC-04, job-work challans, GSTR-2B reconciliations) while risking missed limitation dates or ungrounded LLM answers.',
+      'Tax teams spend hours cross-referencing scattered CBIC circulars, notifications, and GST rules while risking missed limitation dates.',
     solution:
       'Built the web scraping & OCR corpus ingestion pipeline and the Operational Intelligence Agent over Next.js, FastAPI (SSE), Qdrant hybrid retrieval, Redis caching, PostgreSQL, and deterministic grounding validators.',
     flowPreview: 'UI → FastAPI → Scraper/OCR → Qdrant + PG → Agent',
@@ -200,7 +201,7 @@ export const PROJECTS: ProjectMeta[] = [
         layer: 'Data / Infra',
         tech: 'Qdrant + Redis + PostgreSQL',
         detail: 'Matches keywords/vectors, caches repeats, logs audit trail.',
-        payloadSample: 'Qdrant Top-K=4 (0.96) | Redis Cache HIT (1.4ms) | Audit logged in PostgreSQL',
+        payloadSample: 'Qdrant vector retrieval | Redis cache | PostgreSQL audit ledger (mock demo walkthrough)',
       },
       {
         id: 'check-export',
@@ -208,7 +209,7 @@ export const PROJECTS: ProjectMeta[] = [
         layer: 'AI / Logic',
         tech: 'Operational Agent + Validator',
         detail: 'Builds SOP steps, verifies citations/dates, exports DOCX.',
-        payloadSample: '{"groundedCitations": 4, "hallucinations": 0} -> ITC04_Operational_SOP.docx',
+        payloadSample: '{"groundedCitations": 4, "hallucinations": 0} -> ITC04_Operational_SOP.docx (mock demo walkthrough)',
       },
     ],
     interviewCopy: {
@@ -223,6 +224,8 @@ export const PROJECTS: ProjectMeta[] = [
     title: 'NyayaSetu – AI-Powered Indian Legal Assistant',
     shortTitle: 'NyayaSetu – Indian Legal Assistant',
     tag: 'Academic Project',
+    milestoneBadge:
+      'Accepted for oral presentation at EAMCON 2026 · Shinawatra University, Thailand (Jul 8–10, 2026)',
     skillsShowcased: [
       'Sentence-BERT Embeddings',
       'FAISS Vector Indexing',
@@ -235,13 +238,14 @@ export const PROJECTS: ProjectMeta[] = [
     summary:
       'Local-first Indian legal Q&A engine combining Sentence-BERT + FAISS vector retrieval, MySQL fact resolution, and Ollama LLM.',
     problem:
-      'Students, researchers, and citizens struggle to locate exact Constitutional provisions and statutory clauses without paying for cloud LLM APIs or risking data privacy.',
+      'Students and researchers struggle to locate exact Constitutional provisions and statutory clauses without cloud LLM dependencies.',
     solution:
       'Engineered a privacy-preserving RAG pipeline using Angular, Flask, Sentence-BERT embeddings indexed in FAISS, MySQL statutory fact resolution, and local Ollama inference to return source-mapped legal answers.',
     flowPreview: 'Query → FAISS → MySQL Fact Resolver → Ollama',
     techStack: ['Angular', 'Flask', 'Python', 'Sentence-BERT', 'FAISS', 'MySQL', 'Ollama'],
     architectureHighlights: [
-      'Evaluated BM25 vs FAISS retrieval: Accuracy@1 0.00 vs 0.40, Precision 0.62 vs 0.81, and Recall 0.55 vs 0.76',
+      'Accepted for oral presentation at EAMCON 2026 (Shinawatra University, Thailand, Jul 8–10, 2026)',
+      'Evaluated BM25 vs. FAISS retrieval: Accuracy@1 0.00 vs 0.40, Precision 0.62 vs 0.81, and Recall 0.55 vs 0.76',
       'Combines Sentence-BERT dense retrieval in FAISS with MySQL statutory fact resolution and local Ollama inference',
       'Source-mapped citations linking every answer claim to exact Article/Section numbers',
     ],
@@ -315,14 +319,14 @@ export const PROJECTS: ProjectMeta[] = [
       'Angular 16 + PrimeNG UI',
       'NestJS & Python Microservices',
       'Prisma Transactional Integrity',
-      'GitHub Actions + ECR/EC2 CI/CD',
+      'GitHub Actions CI/CD Pipelines',
     ],
     timeframe: 'Company Project',
     category: 'Full Stack',
     summary:
       'End-to-end MR → PR → RFQ → PO procurement workflow with multi-tier RBAC approvals and SLA escalation rules.',
     problem:
-      'Manual spreadsheet-based material requisitions caused approval bottlenecks, duplicate vendor RFQs, and zero visibility into SLA breaches across project sites.',
+      'Spreadsheet-based material requisitions caused approval bottlenecks, duplicate vendor RFQs, and missed SLA escalations.',
     solution:
       'Delivered a role-based procurement platform in Angular 16 + PrimeNG and NestJS/Python microservices backed by Prisma ORM and PostgreSQL.',
     flowPreview: 'Angular 16 → NestJS/Flask → PG',
@@ -364,7 +368,7 @@ export const PROJECTS: ProjectMeta[] = [
         id: 'db',
         label: 'PostgreSQL',
         layer: 'Output',
-        tech: 'PostgreSQL · RDS/Aurora',
+        tech: 'Managed PostgreSQL',
         detail: 'Stores normalized procurement entities, vendor bids, PO ledgers, and SLA escalation timestamps.',
         payloadSample: 'COMMIT: PO-2026-1192 issued | Status: VENDOR_DISPATCHED',
       },
@@ -395,7 +399,7 @@ export const PROJECTS: ProjectMeta[] = [
     summary:
       'Version-controlled enterprise document vault with immutable review locks, S3 encrypted storage, and full audit trails.',
     problem:
-      'Engineering and compliance teams lacked version lineage and approval locks, leading to overwritten files and untracked edits during audits.',
+      'Compliance teams lacked version lineage and approval locks, risking overwritten files and untracked edits during audits.',
     solution:
       'Built a high-throughput Fastify + React document vault with Prisma/PostgreSQL metadata, Amazon S3 object storage, semantic version bumping, and cryptographic audit logs.',
     flowPreview: 'React → Fastify → Prisma + S3',
@@ -430,7 +434,7 @@ export const PROJECTS: ProjectMeta[] = [
         layer: 'Data / Infra',
         tech: 'Prisma · PostgreSQL',
         detail: 'Maintains version pointers, lock flags, checksums, and append-only audit log rows.',
-        payloadSample: 'AuditEvent: { action: "LOCK_ENABLED", actor: "lead@vtag", version: "v1.1" }',
+        payloadSample: 'AuditEvent: { action: "LOCK_ENABLED", actor: "compliance.lead@example", version: "v1.1" }',
         protocolNext: 'SSE-S3 Persist',
       },
       {
@@ -439,7 +443,7 @@ export const PROJECTS: ProjectMeta[] = [
         layer: 'Output',
         tech: 'RDS PostgreSQL + S3 (Encrypted Metadata)',
         detail: 'Persists encrypted object versions in S3 alongside relational ACLs and immutable audit records.',
-        payloadSample: 's3://vault-prod-bucket/docs/doc_91/v1.1.pdf [SSE-S3]',
+        payloadSample: 's3://enterprise-vault-demo/docs/doc_91/v1.1.pdf [SSE-S3]',
       },
     ],
     interviewCopy: {
@@ -468,7 +472,7 @@ export const PROJECTS: ProjectMeta[] = [
     summary:
       'Multi-tenant property listing & subscription platform with Redis-cached tiers, spotlight boosts, and Razorpay/MSG91 webhooks.',
     problem:
-      'Property agencies needed tiered subscription entitlements, instant spotlight listing boosts, and reliable payment + SMS webhook reconciliation without race conditions.',
+      'Agencies needed tiered subscription entitlements, spotlight boosts, and idempotent payment/SMS webhook reconciliation.',
     solution:
       'Architected a Next.js + NestJS (GraphQL/REST) platform using Prisma, PostgreSQL, Redis entitlement caching, and idempotent Razorpay & MSG91 webhook processors.',
     flowPreview: 'Next.js → NestJS → PG + Redis',
@@ -485,7 +489,7 @@ export const PROJECTS: ProjectMeta[] = [
         layer: 'UI',
         tech: 'Next.js · SSR · Tailwind CSS',
         detail: 'Displays agency subscription plans, spotlight listing toggles, and real-time billing status.',
-        payloadSample: 'Mutation: upgradePlan(tier: "PRO_AGENCY", spotlightSlots: 10)',
+        payloadSample: 'Mutation: upgradePlan(tier: "PRO_AGENCY", spotlightSlots: 5)',
         protocolNext: 'GraphQL / HTTPS',
       },
       {
@@ -539,7 +543,7 @@ export const PROJECTS: ProjectMeta[] = [
     summary:
       'Clean layered Java Spring Data JPA + PostgreSQL REST service with DTO validation, exception handling, and Docker Compose.',
     problem:
-      'Needed a production-structured, containerized CRUD backend demonstrating strict separation of concerns, Jakarta validation, and predictable error contracts.',
+      'Needed a containerized CRUD backend with strict layered separation, Jakarta validation, and predictable error contracts.',
     solution:
       'Implemented a Controller → Service → Repository (Spring Data JPA) architecture backed by PostgreSQL and packaged with Docker & Docker Compose for one-command local startup.',
     flowPreview: 'Controller → Service → JPA → PG',

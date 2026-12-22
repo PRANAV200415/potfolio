@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pranav200415.github.io/potfolio/sitemap.xml
