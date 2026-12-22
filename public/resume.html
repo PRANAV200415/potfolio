@@ -295,16 +295,26 @@
     }
 
     .cert-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       list-style: none;
     }
 
     .cert-list li {
-      font-size: 9.7pt;
+      display: grid;
+      grid-template-columns: minmax(0, 2.3fr) minmax(110px, 1fr) minmax(90px, 0.8fr);
+      gap: 10px;
+      align-items: baseline;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 4px;
+      font-size: 9.2pt;
       color: #1f2937;
       line-height: 1.35;
+    }
+
+    .cert-list li:last-child {
+      border-bottom: 0;
     }
 
     .cert-list a {
@@ -314,6 +324,15 @@
 
     .cert-list a:hover {
       text-decoration: underline;
+    }
+
+    .cert-issuer {
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .cert-platform {
+      color: #6b7280;
     }
 
     /* Print Configuration */
@@ -571,12 +590,35 @@
 
     <section>
       <h2>Selected Certifications</h2>
-      <ul class="cert-list">
-        <li><a href="./certificates/AI%20Workflow_%20Business%20Priorities%20and%20Data%20Ingestion.pdf" target="_blank" rel="noopener noreferrer"><strong>AI Workflow:</strong> Business Priorities &amp; Data Ingestion</a></li>
-        <li><a href="./certificates/Scalable%20Machine%20Learning%20on%20Big%20Data%20using%20Apache%20Spark.pdf" target="_blank" rel="noopener noreferrer"><strong>Scalable Machine Learning</strong> on Big Data using Apache Spark</a></li>
-        <li><a href="./certificates/Algorithms%20for%20Searching%2C%20Sorting%2C%20and%20Indexing.pdf" target="_blank" rel="noopener noreferrer"><strong>Algorithms</strong> for Searching, Sorting &amp; Indexing</a></li>
-        <li><a href="./certificates/Introduction%20to%20Cybersecurity%20Tools.pdf" target="_blank" rel="noopener noreferrer"><strong>Introduction to Cybersecurity</strong> Tools &amp; Cyberattacks</a></li>
-      </ul>
+      <div class="cert-list" aria-label="Selected certifications">
+        <div class="cert-list-header" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;font-size:8.2pt;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;margin-bottom:2px;">
+          <span>Certificate</span><span>Issuer / Provider</span><span>Platform</span>
+        </div>
+        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
+          <a href="./certificates/NPTEL24CS43S105740121730335302.pdf" target="_blank" rel="noopener noreferrer"><strong>Programming in Java (12-week)</strong></a><span class="cert-issuer">NPTEL</span><span class="cert-platform">NPTEL / SWAYAM</span>
+        </div>
+        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
+          <a href="./certificates/AI%20For%20Everyone.pdf" target="_blank" rel="noopener noreferrer"><strong>AI For Everyone</strong></a><span class="cert-issuer">DeepLearning.AI</span><span class="cert-platform">Coursera</span>
+        </div>
+        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
+          <a href="./certificates/AI%20Workflow_%20Business%20Priorities%20and%20Data%20Ingestion.pdf" target="_blank" rel="noopener noreferrer"><strong>AI Workflow: Business Priorities &amp; Data Ingestion</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
+        </div>
+        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
+          <a href="./certificates/introduction%20to%20Relational%20Databases%20(IBM).pdf" target="_blank" rel="noopener noreferrer"><strong>Introduction to Relational Databases</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
+        </div>
+        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
+          <a href="./certificates/Scalable%20Machine%20Learning%20on%20Big%20Data%20using%20Apache%20Spark.pdf" target="_blank" rel="noopener noreferrer"><strong>Scalable Machine Learning on Big Data using Apache Spark</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
+        </div>
+        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
+          <a href="./certificates/Fundamentals%20of%20Scalable%20Data%20Science.pdf" target="_blank" rel="noopener noreferrer"><strong>Fundamentals of Scalable Data Science</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
+        </div>
+        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
+          <a href="./certificates/Data%20Analytics%20Foundations%20Turn%20Data%20into.pdf" target="_blank" rel="noopener noreferrer"><strong>Data Analytics Foundations: Turn Data into Insights</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
+        </div>
+        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
+          <a href="./certificates/Introduction%20to%20Cybersecurity%20Tools.pdf" target="_blank" rel="noopener noreferrer"><strong>Introduction to Cybersecurity Tools &amp; Cyberattacks</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
+        </div>
+      </div>
     </section>
   </main>
 
