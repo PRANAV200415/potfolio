@@ -22,7 +22,7 @@ export function MobileMascotGuide() {
     }));
     void Promise.all(assets).then(available => {
       if (cancelled) return;
-      media.add('(max-width: 1499px)', () => {
+      media.add('(max-width: 1279px)', () => {
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const sections = Object.keys(ASSETS).map(id => document.getElementById(id)).filter((node): node is HTMLElement => !!node);
         let transition: gsap.core.Timeline | undefined;

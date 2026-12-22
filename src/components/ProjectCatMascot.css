@@ -32,6 +32,10 @@
   transform-origin: 32% 84%;
 }
 
-@media (min-width: 1500px) {
+@media (min-width: 1280px) {
   .project-cat-mascot { display: block; }
+}
+
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .project-cat-mascot { transform: scale(0.55); transform-origin: left top; }
 }

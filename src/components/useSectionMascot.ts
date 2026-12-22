@@ -10,7 +10,7 @@ export function useSectionMascot(kind: 'projects' | 'skills' | 'certifications',
     const section = el?.closest('section');
     if (!el || !section || !ready) return;
     const media = gsap.matchMedia();
-    const setup = () => media.add('(min-width: 1500px)', () => {
+    const setup = () => media.add('(min-width: 1280px)', () => {
       const images = el.querySelectorAll('img');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const card = section.querySelector<HTMLElement>('#company-projects .grid > a');

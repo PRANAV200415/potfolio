@@ -13,6 +13,14 @@
   opacity: 0;
   transform-origin: center bottom;
 }
-@media (min-width: 1500px) {
+@media (min-width: 1280px) {
   .skills-cat-mascot, .certification-cat-mascot { display: block; }
+}
+
+/* Fit the side gutter on laptops without moving the existing heading actions. */
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .certification-cat-mascot { width: 100px; right: -52px; }
+}
+@media (min-width: 1400px) and (max-width: 1499px) {
+  .certification-cat-mascot { width: 145px; right: -105px; }
 }
