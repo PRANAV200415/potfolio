@@ -13,6 +13,7 @@ import {
   Terminal,
   Database,
 } from 'lucide-react';
+import { useMagnetic } from '../../lib/gsap';
 
 /* -------------------------------------------------------------------------- */
 /* 1. Enterprise GST Litigation & Advisory RAG (Dual Interactive Demos)       */
@@ -119,14 +120,25 @@ type DetailTab = 'overview' | 'docs' | 'risk' | 'corpus';
 function GstRagDemo() {
   const [presetId, setPresetId] = useState(OPERATIONAL_PRESETS[0].id);
   const [hasRun, setHasRun] = useState(false);
+  const [isSimulating, setIsSimulating] = useState(false);
   const [activeTab, setActiveTab] = useState<DetailTab>('overview');
   const [exportToast, setExportToast] = useState(false);
+  const runBtnRef = useMagnetic<HTMLButtonElement>(0.22);
 
   const preset = OPERATIONAL_PRESETS.find((p) => p.id === presetId) ?? OPERATIONAL_PRESETS[0];
+
+  const handleRunSimulation = () => {
+    setIsSimulating(true);
+    setTimeout(() => {
+      setIsSimulating(false);
+      setHasRun(true);
+    }, 350);
+  };
 
   const handleSelectChange = (id: string) => {
     setPresetId(id);
     setHasRun(false);
+    setIsSimulating(false);
     setExportToast(false);
     setActiveTab('overview');
   };
@@ -153,12 +165,14 @@ function GstRagDemo() {
         <div className="flex flex-wrap items-center gap-2.5">
           {!hasRun ? (
             <button
+              ref={runBtnRef}
               type="button"
-              onClick={() => setHasRun(true)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#3730A3] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-indigo-900"
+              disabled={isSimulating}
+              onClick={handleRunSimulation}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#3730A3] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-900 active:scale-[0.99] disabled:opacity-60"
             >
               <Play className="h-3.5 w-3.5" />
-              Run Agent Simulation
+              {isSimulating ? 'Running Agent...' : 'Run Agent Simulation'}
             </button>
           ) : (
             <button
@@ -182,7 +196,11 @@ function GstRagDemo() {
       </div>
 
       {/* Step 2: Verdict First (Short Answer + Risk Level Pill) */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
+      <div
+        className={`rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-opacity duration-200 ${
+          isSimulating ? 'animate-pulse opacity-60' : 'opacity-100'
+        }`}
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-bold tracking-wider text-[#3730A3] uppercase">
             Operational Verdict
@@ -358,7 +376,7 @@ interface LegalPreset {
   id: string;
   question: string;
   corpus: string;
-  latencyMs: number;
+  mysqlFactRef: string;
   passages: { source: string; similarity: string; text: string }[];
   answer: string;
 }
@@ -368,7 +386,7 @@ const LEGAL_PRESETS: LegalPreset[] = [
     id: 'art-32',
     question: 'What constitutional remedies are guaranteed under Article 32?',
     corpus: 'Constitution of India · Part III',
-    latencyMs: 84,
+    mysqlFactRef: 'MySQL Fact: ART_32_WRITS',
     passages: [
       {
         source: 'Article 32(1) & 32(2) — Right to Constitutional Remedies',
@@ -388,7 +406,7 @@ const LEGAL_PRESETS: LegalPreset[] = [
     id: 'art-21',
     question: 'How does Article 21 protect personal liberty and due process?',
     corpus: 'Constitution of India · Fundamental Rights',
-    latencyMs: 76,
+    mysqlFactRef: 'MySQL Fact: ART_21_LIBERTY',
     passages: [
       {
         source: 'Article 21 — Protection of Life and Personal Liberty',
@@ -408,7 +426,7 @@ const LEGAL_PRESETS: LegalPreset[] = [
     id: 'contract-73',
     question: 'When can compensation be claimed for breach of contract under Section 73?',
     corpus: 'Indian Contract Act, 1872',
-    latencyMs: 91,
+    mysqlFactRef: 'MySQL Fact: ICA_SEC73_DAMAGES',
     passages: [
       {
         source: 'Section 73 — Compensation for loss or damage caused by breach',
@@ -425,6 +443,7 @@ function NyayaSetuDemo() {
   const [selectedId, setSelectedId] = useState(LEGAL_PRESETS[0].id);
   const [isRetrieving, setIsRetrieving] = useState(false);
   const [activeId, setActiveId] = useState(LEGAL_PRESETS[0].id);
+  const queryBtnRef = useMagnetic<HTMLButtonElement>(0.22);
 
   const preset = LEGAL_PRESETS.find((p) => p.id === activeId) ?? LEGAL_PRESETS[0];
 
@@ -456,10 +475,11 @@ function NyayaSetuDemo() {
           </label>
 
           <button
+            ref={queryBtnRef}
             type="button"
             onClick={handleRunQuery}
             disabled={isRetrieving}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#3730A3] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-indigo-900 disabled:opacity-60"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#3730A3] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-900 active:scale-[0.99] disabled:opacity-60"
           >
             <Play className="h-3.5 w-3.5" />
             {isRetrieving ? 'Retrieving FAISS...' : 'Run Query'}
@@ -468,8 +488,24 @@ function NyayaSetuDemo() {
 
         <div className="flex items-center gap-2 self-start sm:self-end">
           <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold text-[#059669]">
-            Preset Sim · FAISS: {preset.latencyMs}ms · Ollama Local
+            Sentence-BERT · FAISS · {preset.mysqlFactRef} · Ollama
           </span>
+        </div>
+      </div>
+
+      {/* Evaluated Benchmark Strip (BM25 vs FAISS) */}
+      <div className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-[#F6F8FC] p-3 text-xs sm:grid-cols-3">
+        <div className="rounded-lg bg-white px-3 py-2">
+          <span className="font-bold text-slate-500 uppercase">Accuracy@1: </span>
+          <span className="font-mono font-semibold text-slate-900">BM25 0.00 vs FAISS 0.40</span>
+        </div>
+        <div className="rounded-lg bg-white px-3 py-2">
+          <span className="font-bold text-slate-500 uppercase">Precision: </span>
+          <span className="font-mono font-semibold text-slate-900">BM25 0.62 vs FAISS 0.81</span>
+        </div>
+        <div className="rounded-lg bg-white px-3 py-2">
+          <span className="font-bold text-slate-500 uppercase">Recall: </span>
+          <span className="font-mono font-semibold text-slate-900">BM25 0.55 vs FAISS 0.76</span>
         </div>
       </div>
 
@@ -1014,9 +1050,9 @@ export function ProjectDemoRunner({ slug }: { slug: string }) {
             Live Interactive Preset Demo (Client-Side Simulation)
           </h2>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#059669]">
-          <Terminal className="h-3 w-3" />
-          Zero Backend · Instant State
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-900">
+          <Terminal className="h-3 w-3 shrink-0" />
+          Client-side preset walkthrough — not connected to live enterprise production systems
         </span>
       </div>
 

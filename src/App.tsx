@@ -1,87 +1,130 @@
-import { HashRouter, Route, Routes } from 'react-router-dom';
-import { Mail, Phone, MapPin, ExternalLink, Download } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { ExternalLink } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { HomeHub } from './pages/HomeHub';
 import { ProjectDetail } from './pages/ProjectDetail';
+import { CertificationsPage } from './pages/CertificationsPage';
 import { PROFILE, VTAG_COMPANY } from './data/profile';
+import { gsap, refreshScrollTriggers } from './lib/gsap';
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  const mainRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const mainEl = mainRef.current;
+    if (!mainEl) return;
+
+    const mm = gsap.matchMedia();
+
+    const ctx = gsap.context(() => {
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(
+          mainEl,
+          { opacity: 0, y: 6 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.2,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      });
+    }, mainEl);
+
+    refreshScrollTriggers();
+
+    return () => {
+      ctx.revert();
+      mm.revert();
+    };
+  }, [location.pathname]);
+
+  return (
+    <main ref={mainRef} className="flex-1">
+      <Routes location={location}>
+        <Route path="/" element={<HomeHub />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="/certifications" element={<CertificationsPage />} />
+        <Route path="*" element={<HomeHub />} />
+      </Routes>
+    </main>
+  );
+}
 
 export function App() {
   return (
     <HashRouter>
-      <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#F6F8FC] text-[#0F172A]">
+      <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#F8FAFC] text-[#111827]">
         <Navbar />
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<HomeHub />} />
-            <Route path="/projects/:slug" element={<ProjectDetail />} />
-            <Route path="*" element={<HomeHub />} />
-          </Routes>
-        </main>
-        <footer className="border-t border-slate-200 bg-white py-8 shadow-[0_-4px_20px_-10px_rgba(15,23,42,0.08)]">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <AnimatedRoutes />
+        <footer
+          id="footer"
+          className="scroll-mt-24 border-t border-[#E5E7EB] bg-[#FFFFFF] py-10"
+        >
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {/* Column 1: Identity */}
               <div>
-                <div className="text-sm font-bold text-slate-900">
+                <div className="text-sm font-semibold text-[#111827]">
                   {PROFILE.name}
                 </div>
-                <div className="mt-1 text-xs font-semibold text-[#3730A3]">
-                  {PROFILE.role}
-                </div>
-                <div className="mt-2 text-xs text-slate-600">
-                  B.Tech (CSE-AIML), Malla Reddy University (CGPA: 8.73)
+                <div className="mt-1 text-xs text-[#64748B]">
+                  {PROFILE.role} · {PROFILE.location}
                 </div>
               </div>
 
-              {/* Column 2: Direct Contact */}
-              <div className="space-y-1.5 text-xs text-slate-600">
-                <div className="font-bold tracking-wider text-slate-500 uppercase">
-                  Direct Contact
+              <div className="space-y-1.5 text-xs text-[#64748B]">
+                <div className="font-semibold tracking-wider text-[#111827] uppercase">
+                  Contact
                 </div>
                 <div>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-[#3730A3]"
+                    className="hover:text-[#4338CA] hover:underline"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#3730A3]" />
                     {PROFILE.email}
                   </a>
                 </div>
                 <div>
                   <a
                     href={`tel:${PROFILE.phone}`}
-                    className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-[#0284C7]"
+                    className="hover:text-[#4338CA] hover:underline"
                   >
-                    <Phone className="h-3.5 w-3.5 text-[#0284C7]" />
                     {PROFILE.phone}
                   </a>
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-slate-600">
-                  <MapPin className="h-3.5 w-3.5 text-slate-400" />
-                  {PROFILE.location}
-                </div>
               </div>
 
-              {/* Column 3: Links & Resume */}
-              <div className="space-y-2 text-xs">
-                <div className="font-bold tracking-wider text-slate-500 uppercase">
-                  Links &amp; Resume
+              <div className="space-y-1.5 text-xs text-[#64748B]">
+                <div className="font-semibold tracking-wider text-[#111827] uppercase">
+                  Links
                 </div>
-                <div className="flex flex-col items-start gap-1.5">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#4338CA] hover:underline"
+                  >
+                    GitHub
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
                   <a
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[#3730A3] hover:underline"
+                    className="inline-flex items-center gap-1 hover:text-[#4338CA] hover:underline"
                   >
-                    LinkedIn Profile
+                    LinkedIn
                     <ExternalLink className="h-3 w-3" />
                   </a>
                   <a
                     href={VTAG_COMPANY.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[#0284C7] hover:underline"
+                    className="inline-flex items-center gap-1 hover:text-[#4338CA] hover:underline"
                   >
                     {VTAG_COMPANY.name}
                     <ExternalLink className="h-3 w-3" />
@@ -89,17 +132,16 @@ export function App() {
                   <a
                     href={PROFILE.resumePath}
                     download="Pranav_Santosh_Rao_Resume.pdf"
-                    className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-semibold text-[#3730A3] transition-colors hover:bg-indigo-100"
+                    className="font-semibold text-[#4338CA] hover:underline"
                   >
-                    <Download className="h-3.5 w-3.5" />
-                    Download Resume (PDF)
+                    Resume (PDF)
                   </a>
                 </div>
               </div>
             </div>
 
-            <div className="mt-6 border-t border-slate-200/80 pt-4 text-center text-[11px] text-slate-500 sm:text-left">
-              GitHub Pages static portfolio · Interactive client-side presets · Confidential enterprise product names omitted
+            <div className="mt-8 border-t border-[#E5E7EB] pt-5 text-xs text-[#64748B]">
+              GitHub Pages static portfolio · Client-side preset walkthroughs · Confidential enterprise product names omitted
             </div>
           </div>
         </footer>

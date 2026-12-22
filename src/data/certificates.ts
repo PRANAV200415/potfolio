@@ -1,0 +1,220 @@
+export type CertificateCategory =
+  | 'AI & Data'
+  | 'Backend & CS'
+  | 'Web & Mobile'
+  | 'Security & UX';
+
+export interface Certificate {
+  id: string;
+  title: string;
+  issuer: string;
+  platform?: string;
+  issuerIcon: string;
+  issuedDate: string;
+  category: CertificateCategory;
+  skills: string[];
+  verifyUrl?: string;
+  pdfPath: string;
+  credentialId?: string;
+  featured?: boolean;
+}
+
+export const CERTIFICATES: Certificate[] = [
+  {
+    id: 'nptel-java',
+    title: 'Programming in Java (12-week, 61%)',
+    issuer: 'NPTEL',
+    issuerIcon: './certificates/issued icon/NPETL.jpeg',
+    issuedDate: 'Jan–Apr 2024',
+    category: 'Backend & CS',
+    skills: ['Java', 'OOP', 'Core Programming'],
+    pdfPath: './certificates/NPTEL24CS43S105740121730335302.pdf',
+    credentialId: 'NPTEL24CS43S1057401217',
+    featured: true,
+  },
+  {
+    id: 'ibm-ai-workflow',
+    title: 'AI Workflow: Business Priorities and Data Ingestion',
+    issuer: 'IBM',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/IBM.png',
+    issuedDate: 'Mar 13, 2024',
+    category: 'AI & Data',
+    skills: ['AI Workflows', 'Data Ingestion'],
+    verifyUrl: 'https://coursera.org/verify/N7V7YNFU8H2T',
+    pdfPath: './certificates/AI Workflow_ Business Priorities and Data Ingestion.pdf',
+    featured: true,
+  },
+  {
+    id: 'ibm-rdbms',
+    title: 'Introduction to Relational Databases (RDBMS)',
+    issuer: 'IBM',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/IBM.png',
+    issuedDate: 'Dec 4, 2023',
+    category: 'Backend & CS',
+    skills: ['SQL', 'RDBMS', 'Database Design'],
+    verifyUrl: 'https://coursera.org/verify/V9HA7E2CF4YU',
+    pdfPath: './certificates/introduction to Relational Databases (IBM).pdf',
+    featured: true,
+  },
+  {
+    id: 'cu-algorithms',
+    title: 'Algorithms for Searching, Sorting, and Indexing',
+    issuer: 'University of Colorado Boulder',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/University of Colorado Boulder.png',
+    issuedDate: 'Mar 29, 2024',
+    category: 'Backend & CS',
+    skills: ['DSA', 'Searching', 'Sorting', 'Indexing'],
+    verifyUrl: 'https://coursera.org/verify/3AXYSWFF3JK5',
+    pdfPath: './certificates/Algorithms for Searching, Sorting, and Indexing.pdf',
+    featured: true,
+  },
+  {
+    id: 'deeplearning-ai-for-everyone',
+    title: 'AI For Everyone',
+    issuer: 'DeepLearning.AI',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/deeplearning.ai.png',
+    issuedDate: 'Oct 29, 2023',
+    category: 'AI & Data',
+    skills: ['AI Strategy', 'Workflow Design', 'ML Concepts'],
+    verifyUrl: 'https://coursera.org/verify/HU9C3C9LVQP2',
+    pdfPath: './certificates/AI For Everyone.pdf',
+  },
+  {
+    id: 'internshala-android-ai',
+    title: 'Android App Development with AI Training (86%)',
+    issuer: 'Internshala Trainings',
+    issuerIcon: './certificates/issued icon/internshala.jpg',
+    issuedDate: 'May 8, 2025',
+    category: 'Web & Mobile',
+    skills: ['Kotlin', 'Jetpack Compose', 'Firebase', 'Android'],
+    verifyUrl:
+      'https://trainings.internshala.com/verify_certificate?certificate_number=7u5g45i5xow',
+    pdfPath:
+      './certificates/Android App Development with AI Training - Certificate of Completion.pdf',
+    credentialId: '7u5g45i5xow',
+  },
+  {
+    id: 'internshala-android-nsdc',
+    title: 'Android App Development (Skill India · NSDC)',
+    issuer: 'Internshala Trainings',
+    platform: 'Skill India · NSDC',
+    issuerIcon: './certificates/issued icon/internshala.jpg',
+    issuedDate: 'May 8, 2025',
+    category: 'Web & Mobile',
+    skills: ['Android', 'Mobile App Development'],
+    pdfPath: './certificates/Mobile application deplopment.pdf',
+    credentialId: 'm7hg9huqc5rtbyqm',
+  },
+  {
+    id: 'ibm-scalable-ml',
+    title: 'Scalable Machine Learning on Big Data using Apache Spark',
+    issuer: 'IBM',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/IBM.png',
+    issuedDate: 'Mar 13, 2024',
+    category: 'AI & Data',
+    skills: ['Apache Spark', 'Scalable ML', 'Big Data'],
+    verifyUrl: 'https://coursera.org/verify/L6KU5969NDFK',
+    pdfPath:
+      './certificates/Scalable Machine Learning on Big Data using Apache Spark.pdf',
+  },
+  {
+    id: 'ibm-scalable-ds',
+    title: 'Fundamentals of Scalable Data Science',
+    issuer: 'IBM',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/IBM.png',
+    issuedDate: 'Mar 30, 2024',
+    category: 'AI & Data',
+    skills: ['Data Science', 'Scalable Pipelines'],
+    verifyUrl: 'https://coursera.org/verify/QTESJNPDRFAS',
+    pdfPath: './certificates/Fundamentals of Scalable Data Science.pdf',
+  },
+  {
+    id: 'ibm-data-analytics',
+    title: 'Data Analytics Foundations: Turn Data into Insights',
+    issuer: 'IBM',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/IBM.png',
+    issuedDate: 'Mar 15, 2024',
+    category: 'AI & Data',
+    skills: ['Data Analytics', 'Insights'],
+    verifyUrl: 'https://coursera.org/verify/K95Z4SK2CPSJ',
+    pdfPath: './certificates/Data Analytics Foundations Turn Data into.pdf',
+  },
+  {
+    id: 'google-data-foundations',
+    title: 'Foundations: Data, Data, Everywhere',
+    issuer: 'Google',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/google.webp',
+    issuedDate: 'Aug 17, 2023',
+    category: 'AI & Data',
+    skills: ['Data Fundamentals', 'Analytics'],
+    verifyUrl: 'https://coursera.org/verify/5L53G2DGUGJ8',
+    pdfPath: './certificates/Foundations_ Data, Data, Everywhere.pdf',
+  },
+  {
+    id: 'jhu-web-dev',
+    title: 'HTML, CSS, and Javascript for Web Developers',
+    issuer: 'Johns Hopkins University',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/Johns Hopkins University.jpeg',
+    issuedDate: 'Dec 4, 2023',
+    category: 'Web & Mobile',
+    skills: ['HTML', 'CSS', 'JavaScript'],
+    verifyUrl: 'https://coursera.org/verify/9QD5NNCZ8BC5',
+    pdfPath: './certificates/HTML, CSS, and Javascript for Web Developers.pdf',
+  },
+  {
+    id: 'umich-python',
+    title: 'Programming for Everybody (Getting Started with Python)',
+    issuer: 'University of Michigan',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/University of Michigan.jpeg',
+    issuedDate: 'Dec 4, 2023',
+    category: 'Backend & CS',
+    skills: ['Python', 'Programming Fundamentals'],
+    verifyUrl: 'https://coursera.org/verify/CAUTX8NY7P47',
+    pdfPath:
+      './certificates/Programming for Everybody (Getting Started with Python).pdf',
+  },
+  {
+    id: 'ibm-cybersecurity',
+    title: 'Introduction to Cybersecurity Tools & Cyberattacks',
+    issuer: 'IBM',
+    platform: 'Coursera',
+    issuerIcon: './certificates/issued icon/IBM.png',
+    issuedDate: 'Mar 15, 2024',
+    category: 'Security & UX',
+    skills: ['Cybersecurity', 'Threat Fundamentals'],
+    verifyUrl: 'https://coursera.org/verify/296WME8DY6SU',
+    pdfPath: './certificates/Introduction to Cybersecurity Tools.pdf',
+  },
+  {
+    id: 'gl-intro-ai',
+    title: 'Introduction to Artificial Intelligence',
+    issuer: 'Great Learning Academy',
+    issuerIcon: './certificates/issued icon/great learning.jpeg',
+    issuedDate: 'Sep 2024',
+    category: 'AI & Data',
+    skills: ['AI Fundamentals'],
+    verifyUrl: 'https://www.mygreatlearning.com/certificate/DBRZMBGS',
+    pdfPath: './certificates/INTRODUCTION TO AI.pdf',
+  },
+  {
+    id: 'gl-ui-ux',
+    title: 'UI / UX for Beginners',
+    issuer: 'Great Learning Academy',
+    issuerIcon: './certificates/issued icon/great learning.jpeg',
+    issuedDate: 'Aug 2024',
+    category: 'Security & UX',
+    skills: ['UI/UX Design'],
+    verifyUrl: 'https://www.mygreatlearning.com/certificate/SBIWGNEL',
+    pdfPath: './certificates/UI_UX .pdf',
+  },
+];

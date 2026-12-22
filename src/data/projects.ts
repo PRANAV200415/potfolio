@@ -1,5 +1,44 @@
 export type ProjectCategory = 'AI & RAG' | 'Full Stack' | 'Backend & Ops';
 
+export type InterviewMode = 'overview' | 'gst-project' | 'technical-skills' | 'elevator-pitch';
+
+export const INTERVIEW_MODE_META: Record<
+  InterviewMode,
+  { label: string; headline: string; badge: string }
+> = {
+  overview: {
+    label: 'Overview',
+    headline:
+      'Full Stack & AI Engineer shipping multi-tenant web apps, RAG/scraping pipelines, and Docker/AWS deployments.',
+    badge: 'Executive Summary',
+  },
+  'gst-project': {
+    label: 'GST Project',
+    headline:
+      'On the GST RAG platform at VTAG Software Solutions LLP, my scope was the Operational Intelligence Agent and legal data web scraping.',
+    badge: 'Role Clarity',
+  },
+  'technical-skills': {
+    label: 'Technical Skills',
+    headline:
+      'Hands-on across React, Next.js, Angular 16, FastAPI, NestJS, Fastify, PostgreSQL, Qdrant, FAISS, Redis, and GitHub Actions.',
+    badge: 'Stack Proof',
+  },
+  'elevator-pitch': {
+    label: 'Elevator Pitch',
+    headline:
+      'I bridge production full-stack engineering with grounded AI—turning complex compliance & operational workflows into reliable, deployable systems.',
+    badge: '30-Sec Pitch',
+  },
+};
+
+export interface InterviewCopy {
+  tldr: string;
+  scope: string;
+  pitch: string;
+  stackProof: string[];
+}
+
 export interface FlowNode {
   id: string;
   label: string;
@@ -37,6 +76,7 @@ export interface ProjectMeta {
   architectureHighlights: string[];
   flowNodes: FlowNode[];
   architectureTiers?: ArchitectureTier[];
+  interviewCopy: InterviewCopy;
 }
 
 export function getTechBadgeStyle(tech: string): string {
@@ -68,6 +108,7 @@ export function getTechBadgeStyle(tech: string): string {
   }
   if (
     t.includes('postgres') ||
+    t.includes('mysql') ||
     t.includes('redis') ||
     t.includes('qdrant') ||
     t.includes('faiss') ||
@@ -170,6 +211,12 @@ export const PROJECTS: ProjectMeta[] = [
         payloadSample: '{"groundedCitations": 4, "hallucinations": 0} -> ITC04_Operational_SOP.docx',
       },
     ],
+    interviewCopy: {
+      tldr: 'Citation-grounded GST workflow hub with preset SOP & notice demos.',
+      scope: 'My scope: Operational Intelligence Agent & legal data web scraping.',
+      pitch: 'Turns fragmented CBIC circulars and notices into verified, export-ready operational SOPs.',
+      stackProof: ['Next.js', 'FastAPI', 'Qdrant', 'Redis', 'PostgreSQL'],
+    },
   },
   {
     slug: 'nyayasetu',
@@ -177,25 +224,25 @@ export const PROJECTS: ProjectMeta[] = [
     shortTitle: 'NyayaSetu – Indian Legal Assistant',
     tag: 'Academic Project',
     skillsShowcased: [
-      'Local LLM Inference (Ollama)',
+      'Sentence-BERT Embeddings',
       'FAISS Vector Indexing',
-      'Statute-Aware Chunking',
-      'Source Citation Mapping',
-      'FastAPI / Flask Services',
+      'MySQL Fact Resolution',
+      'Local LLM (Ollama)',
+      'Angular + Flask Stack',
     ],
     timeframe: 'Dec 2025 – Mar 2026',
     category: 'AI & RAG',
     summary:
-      'Local-first Indian legal Q&A engine retrieving Constitutional articles and statutory acts via FAISS and Ollama LLM.',
+      'Local-first Indian legal Q&A engine combining Sentence-BERT + FAISS vector retrieval, MySQL fact resolution, and Ollama LLM.',
     problem:
       'Students, researchers, and citizens struggle to locate exact Constitutional provisions and statutory clauses without paying for cloud LLM APIs or risking data privacy.',
     solution:
-      'Engineered a privacy-preserving RAG pipeline using FastAPI/Flask, dense embeddings indexed in FAISS, and local Ollama inference to return source-mapped legal answers.',
-    flowPreview: 'UI → FastAPI/Flask → FAISS → Ollama',
-    techStack: ['React.js', 'Python', 'FastAPI', 'Flask', 'FAISS', 'Ollama', 'Embeddings', 'REST APIs'],
+      'Engineered a privacy-preserving RAG pipeline using Angular, Flask, Sentence-BERT embeddings indexed in FAISS, MySQL statutory fact resolution, and local Ollama inference to return source-mapped legal answers.',
+    flowPreview: 'Query → FAISS → MySQL Fact Resolver → Ollama',
+    techStack: ['Angular', 'Flask', 'Python', 'Sentence-BERT', 'FAISS', 'MySQL', 'Ollama'],
     architectureHighlights: [
-      'Sub-100ms vector similarity search over chunked Indian Constitution & Acts in FAISS',
-      'Zero external LLM API dependency using local Ollama inference',
+      'Evaluated BM25 vs FAISS retrieval: Accuracy@1 0.00 vs 0.40, Precision 0.62 vs 0.81, and Recall 0.55 vs 0.76',
+      'Combines Sentence-BERT dense retrieval in FAISS with MySQL statutory fact resolution and local Ollama inference',
       'Source-mapped citations linking every answer claim to exact Article/Section numbers',
     ],
     flowNodes: [
@@ -203,7 +250,7 @@ export const PROJECTS: ProjectMeta[] = [
         id: 'query',
         label: 'Query Input',
         layer: 'UI',
-        tech: 'React UI · Legal Topic Filter',
+        tech: 'Angular UI · Legal Topic Filter',
         shortLine: 'Scoped legal question input',
         detail: 'Accepts natural-language legal questions scoped by Constitution of India, BNS/IPC, or Contract Act.',
         payloadSample: '{ "query": "What remedies exist under Article 32?", "corpus": "constitution" }',
@@ -211,22 +258,22 @@ export const PROJECTS: ProjectMeta[] = [
       },
       {
         id: 'backend',
-        label: 'FastAPI / Flask',
+        label: 'Flask API',
         layer: 'API',
-        tech: 'Python · REST Endpoint',
-        shortLine: 'Embeds query & routes search',
-        detail: 'Normalizes legal terminology, computes query embedding vector, and coordinates retrieval + prompt assembly.',
-        payloadSample: 'POST /ask -> embedding dim=768, top_k=4',
+        tech: 'Python · Flask · Sentence-BERT',
+        shortLine: 'Encodes query via Sentence-BERT',
+        detail: 'Normalizes legal terminology, encodes the query with Sentence-BERT, and coordinates vector + MySQL fact lookup.',
+        payloadSample: 'POST /ask -> Sentence-BERT query encoding',
         protocolNext: 'Cosine Search',
       },
       {
         id: 'faiss',
-        label: 'FAISS Vector Index',
+        label: 'FAISS + MySQL Fact Store',
         layer: 'Data / Infra',
-        tech: 'FAISS IndexFlatIP',
-        shortLine: 'Top-k statute passage lookup',
-        detail: 'Performs cosine similarity lookup across pre-indexed legal chunks and returns top-k passages with metadata.',
-        payloadSample: 'Top Match: Article 32(1)-(2) | Cosine Sim: 0.918',
+        tech: 'FAISS Index + MySQL Resolution',
+        shortLine: 'Dense retrieval & fact resolution',
+        detail: 'Performs FAISS similarity search (Precision 0.81, Recall 0.76 vs BM25 0.62 / 0.55) paired with MySQL statutory fact resolution.',
+        payloadSample: 'Top Match: Article 32(1)-(2) | MySQL Fact ID: ART_32_WRITS',
         protocolNext: 'Context Prompt',
       },
       {
@@ -235,8 +282,8 @@ export const PROJECTS: ProjectMeta[] = [
         layer: 'AI / Logic',
         tech: 'Local Inference Runtime',
         shortLine: 'Private context-bound generation',
-        detail: 'Generates concise, structured explanations strictly constrained to the retrieved FAISS context.',
-        payloadSample: 'ollama/llama3:8b -> 412 tokens generated locally (0 external calls)',
+        detail: 'Generates concise, structured explanations strictly constrained to the retrieved FAISS & MySQL context.',
+        payloadSample: 'ollama local inference -> grounded response (0 external LLM calls)',
         protocolNext: 'JSON + Citations',
       },
       {
@@ -245,10 +292,16 @@ export const PROJECTS: ProjectMeta[] = [
         layer: 'Output',
         tech: 'Structured JSON + Citations',
         shortLine: 'Answer + Article/Section cards',
-        detail: 'Renders the answer alongside clickable source cards showing Article/Section excerpts and similarity scores.',
+        detail: 'Renders the answer alongside source cards showing Article/Section excerpts and similarity scores.',
         payloadSample: '{"citations": ["Art. 32(1)", "Art. 32(2)", "Art. 226"], "verified": true}',
       },
     ],
+    interviewCopy: {
+      tldr: 'Local-first legal Q&A engine returning source-mapped statutory passages.',
+      scope: 'Academic RAG build focused on offline retrieval & grounding.',
+      pitch: 'Demonstrates measurable retrieval gains (FAISS 0.81 precision vs BM25 0.62) without cloud LLM lock-in.',
+      stackProof: ['Angular', 'Flask', 'Sentence-BERT', 'FAISS', 'MySQL', 'Ollama'],
+    },
   },
   {
     slug: 'procurement',
@@ -316,6 +369,12 @@ export const PROJECTS: ProjectMeta[] = [
         payloadSample: 'COMMIT: PO-2026-1192 issued | Status: VENDOR_DISPATCHED',
       },
     ],
+    interviewCopy: {
+      tldr: 'End-to-end procurement tracking from request to order with role checks.',
+      scope: 'Delivered multi-step approval UI & API flows under VTAG.',
+      pitch: 'Eliminates manual procurement bottlenecks with deterministic RBAC stage transitions and SLA escalations.',
+      stackProof: ['Angular 16', 'NestJS/Flask', 'PostgreSQL'],
+    },
   },
   {
     slug: 'doc-vault',
@@ -383,6 +442,12 @@ export const PROJECTS: ProjectMeta[] = [
         payloadSample: 's3://vault-prod-bucket/docs/doc_91/v1.1.pdf [SSE-S3]',
       },
     ],
+    interviewCopy: {
+      tldr: 'Versioned document repository with access locks and audit trails.',
+      scope: 'Built document lifecycle & permissioned retrieval workflows.',
+      pitch: 'Protects compliance records with pre-signed S3 uploads, version lineage, and immutable approval locks.',
+      stackProof: ['React', 'Fastify', 'Prisma', 'S3'],
+    },
   },
   {
     slug: 'real-estate',
@@ -450,6 +515,12 @@ export const PROJECTS: ProjectMeta[] = [
         payloadSample: 'MSG91 Event: SMS_DELIVERED (Template: PLAN_ACTIVATED)',
       },
     ],
+    interviewCopy: {
+      tldr: 'Multi-tenant property listings with subscription tiers and spotlighting.',
+      scope: 'Implemented listing, tier, and backend state integrations.',
+      pitch: 'Powers real-time agency subscriptions and spotlight boosts with Redis caching and idempotent webhooks.',
+      stackProof: ['Next.js', 'NestJS', 'PostgreSQL', 'Redis'],
+    },
   },
   {
     slug: 'employee-api',
@@ -524,6 +595,12 @@ export const PROJECTS: ProjectMeta[] = [
         payloadSample: 'Container: emp-postgres-1 (healthy) · Row ID #104 committed',
       },
     ],
+    interviewCopy: {
+      tldr: 'Clean layered CRUD service with DTO validation and container setup.',
+      scope: 'Backend & database fundamentals project (no AWS dependency).',
+      pitch: 'Clean Controller-Service-Repository Java REST service with predictable validation contracts and Docker Compose.',
+      stackProof: ['Java', 'Spring Boot', 'JPA', 'PostgreSQL', 'Docker'],
+    },
   },
 ];
 

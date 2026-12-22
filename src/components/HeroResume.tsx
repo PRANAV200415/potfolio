@@ -1,19 +1,39 @@
 import { useState } from 'react';
-import {
-  Download,
-  ArrowDownRight,
-  MapPin,
-  Mail,
-  Phone,
-  ExternalLink,
-  Briefcase,
-  GraduationCap,
-  Layers,
-} from 'lucide-react';
+import { ArrowRight, GitBranch, ExternalLink, Mail } from 'lucide-react';
 import { PROFILE, VTAG_COMPANY } from '../data/profile';
+
+type ProofTab = 'role' | 'stack' | 'paper';
+
+const PROOF_TABS: { id: ProofTab; label: string }[] = [
+  { id: 'role', label: 'Role & Scope' },
+  { id: 'stack', label: 'Stack Map' },
+  { id: 'paper', label: 'Paper Proof' },
+];
+
+const STACK_GROUPS = [
+  {
+    group: 'Frontend',
+    items: ['Angular 16', 'React', 'Next.js'],
+  },
+  {
+    group: 'Backend & DB',
+    items: ['FastAPI', 'NestJS', 'Fastify', 'Flask', 'PostgreSQL', 'MySQL', 'Redis'],
+  },
+  {
+    group: 'AI & Cloud',
+    items: ['FAISS', 'Qdrant', 'Docker', 'AWS'],
+  },
+];
+
+const PAPER_METRICS = [
+  { metric: 'Accuracy@1', bm25: '0.00', faiss: '0.40' },
+  { metric: 'Precision', bm25: '0.62', faiss: '0.81' },
+  { metric: 'Recall', bm25: '0.55', faiss: '0.76' },
+];
 
 export function HeroResume() {
   const [imgSrc, setImgSrc] = useState<string>(PROFILE.photoPath);
+  const [activeProof, setActiveProof] = useState<ProofTab>('role');
 
   const scrollToProjects = () => {
     const el = document.getElementById('projects');
@@ -25,22 +45,237 @@ export function HeroResume() {
   return (
     <section
       id="profile"
-      className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-indigo-50/50 via-[#F6F8FC] to-[#F6F8FC]"
+      className="scroll-mt-24 border-b border-[#E5E7EB] bg-[#F8FAFC] bg-[radial-gradient(ellipse_at_top_right,rgba(224,231,255,0.55),rgba(248,250,252,0)_65%)]"
     >
-      <div className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-sky-200/30 blur-3xl" />
-      <div className="pointer-events-none absolute -top-16 right-1/4 h-72 w-72 rounded-full bg-indigo-200/30 blur-3xl" />
-
-      <div className="relative mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left: Photo + Identity + Bio + CTAs */}
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3 py-1 text-[11px] font-semibold tracking-wider text-emerald-800 uppercase shadow-2xs">
-              <span className="h-2 w-2 rounded-full bg-[#059669]" />
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid grid-cols-1 items-start justify-between gap-10 lg:grid-cols-[minmax(0,650px)_auto] lg:gap-16">
+          {/* Left: Editorial Intro */}
+          <div className="min-w-0 max-w-[650px]">
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-[#64748B] uppercase">
+              <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
               {PROFILE.eyebrow}
+            </p>
+
+            <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#111827] sm:text-5xl lg:text-[52px] lg:leading-[1.12]">
+              {PROFILE.headline}
+            </h1>
+
+            <p className="mt-4 inline-block bg-gradient-to-r from-[#312E81] via-[#4338CA] to-[#0F766E] bg-clip-text text-lg font-semibold text-transparent">
+              {PROFILE.role}
+            </p>
+
+            <p className="mt-4 text-[17px] leading-[1.65] text-[#64748B]">
+              {PROFILE.bio}
+            </p>
+
+            {/* Primary & Secondary Actions */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={scrollToProjects}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-gradient-to-r from-[#4338CA] to-[#3730A3] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm shadow-indigo-500/20 transition-all hover:-translate-y-0.5 hover:shadow-md hover:shadow-indigo-500/30 active:translate-y-0"
+              >
+                Explore My Work
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <a
+                href={PROFILE.resumePath}
+                download="Pranav_Santosh_Rao_Resume.pdf"
+                className="inline-flex items-center rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#111827] transition-colors hover:border-[#CBD5E1] hover:bg-[#F8FAFC]"
+              >
+                Download Resume
+              </a>
             </div>
 
-            <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center">
-              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-slate-200 shadow-md shadow-indigo-950/10 ring-1 ring-slate-200">
+            {/* Minimal Monochrome Contact Links */}
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm text-[#64748B]">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-[#111827]"
+              >
+                <GitBranch className="h-4 w-4" />
+                GitHub
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-[#111827]"
+              >
+                <ExternalLink className="h-4 w-4" />
+                LinkedIn
+              </a>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-[#111827]"
+              >
+                <Mail className="h-4 w-4" />
+                Email
+              </a>
+            </div>
+
+            {/* Highlighted Credibility Bar */}
+            <div className="mt-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 text-xs font-medium text-[#111827]">
+              <span className="font-semibold text-[#4338CA]">Technical Lead – AI</span>
+              <span className="text-[#64748B]">·</span>
+              <a
+                href={VTAG_COMPANY.url}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-[#111827] underline decoration-[#A5B4FC] underline-offset-2 transition-colors hover:text-[#4338CA] hover:decoration-[#4338CA]"
+              >
+                {VTAG_COMPANY.name}
+              </a>
+              <span className="text-[#64748B]">·</span>
+              <span>B.Tech (CSE-AIML)</span>
+              <span className="text-[#64748B]">·</span>
+              <span className="font-mono font-semibold tabular-nums text-[#4338CA]">
+                CGPA 8.73
+              </span>
+            </div>
+
+            {/* Accessible Proof Strip */}
+            <div className="mt-5 max-w-[650px] rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 shadow-2xs">
+              <div
+                role="tablist"
+                aria-label="Verified engineering proof"
+                className="flex flex-wrap items-center gap-1.5 border-b border-[#E5E7EB] pb-3"
+              >
+                {PROOF_TABS.map((tab) => {
+                  const isActive = tab.id === activeProof;
+                  return (
+                    <button
+                      key={tab.id}
+                      id={`proof-tab-${tab.id}`}
+                      role="tab"
+                      type="button"
+                      aria-selected={isActive}
+                      aria-controls={`proof-panel-${tab.id}`}
+                      onClick={() => setActiveProof(tab.id)}
+                      className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                        isActive
+                          ? 'bg-[#4338CA] text-white'
+                          : 'bg-[#F8FAFC] text-[#64748B] hover:text-[#111827]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeProof === 'role' && (
+                <div
+                  id="proof-panel-role"
+                  role="tabpanel"
+                  aria-labelledby="proof-tab-role"
+                  className="mt-3 space-y-2 text-xs text-[#111827]"
+                >
+                  <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
+                    <span className="w-24 shrink-0 font-semibold text-[#64748B]">
+                      Role
+                    </span>
+                    <span>
+                      Technical Lead – AI at{' '}
+                      <a
+                        href={VTAG_COMPANY.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold text-[#4338CA] hover:underline"
+                      >
+                        {VTAG_COMPANY.name}
+                      </a>
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
+                    <span className="w-24 shrink-0 font-semibold text-[#64748B]">
+                      Scope
+                    </span>
+                    <span>
+                      Multi-tenant web apps, RAG &amp; scraping pipelines, APIs, and Docker/AWS delivery (
+                      <a
+                        href={VTAG_COMPANY.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold text-[#4338CA] hover:underline"
+                      >
+                        {VTAG_COMPANY.name}
+                      </a>
+                      )
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {activeProof === 'stack' && (
+                <div
+                  id="proof-panel-stack"
+                  role="tabpanel"
+                  aria-labelledby="proof-tab-stack"
+                  className="mt-3 space-y-2 text-xs"
+                >
+                  {STACK_GROUPS.map((grp) => (
+                    <div
+                      key={grp.group}
+                      className="flex flex-wrap items-center gap-1.5"
+                    >
+                      <span className="w-24 shrink-0 font-semibold text-[#64748B]">
+                        {grp.group}
+                      </span>
+                      {grp.items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded border border-[#E5E7EB] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#111827]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {activeProof === 'paper' && (
+                <div
+                  id="proof-panel-paper"
+                  role="tabpanel"
+                  aria-labelledby="proof-tab-paper"
+                  className="mt-3 space-y-2.5"
+                >
+                  <div className="text-xs font-medium text-[#64748B]">
+                    NyayaSetu (Angular, Flask, Sentence-BERT, FAISS, MySQL, Ollama) — BM25 vs. FAISS Retrieval
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {PAPER_METRICS.map((row) => (
+                      <div
+                        key={row.metric}
+                        className="rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-xs"
+                      >
+                        <div className="font-semibold text-[#64748B]">
+                          {row.metric}
+                        </div>
+                        <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#111827]">
+                          {row.bm25} <span className="text-[#64748B]">vs</span>{' '}
+                          <span className="text-[#4338CA]">{row.faiss}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right: Top-Aligned Editorial Portrait Frame */}
+          <div className="relative shrink-0 self-start">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-5 rounded-full bg-[radial-gradient(circle_at_center,rgba(79,70,229,0.14),rgba(15,118,110,0.08)_48%,transparent_72%)]"
+            />
+            <div className="relative inline-block">
+              <div className="w-48 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm sm:w-56">
                 <img
                   src={imgSrc}
                   alt={PROFILE.name}
@@ -49,165 +284,12 @@ export function HeroResume() {
                       setImgSrc('./profile.svg');
                     }
                   }}
-                  className="h-full w-full object-cover"
+                  className="aspect-[4/5] w-full rounded-xl object-cover object-[50%_68%]"
                 />
               </div>
-
-              <div>
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-                  {PROFILE.name}
-                </h1>
-                <p className="mt-1 text-lg font-semibold text-[#3730A3]">
-                  {PROFILE.role}
-                </p>
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate-600">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-[#0284C7]" />
-                    {PROFILE.location}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-700">
-              {PROFILE.bio}{' '}
-              Currently leading AI &amp; full-stack delivery at{' '}
-              <a
-                href={VTAG_COMPANY.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-[#3730A3] underline-offset-2 hover:underline"
-              >
-                {VTAG_COMPANY.name}
-              </a>
-              .
-            </p>
-
-            {/* Contact Links */}
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 text-sm text-slate-700">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium whitespace-nowrap shadow-2xs transition-all hover:border-indigo-300 hover:text-[#3730A3] hover:shadow-sm"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#3730A3]" />
-                {PROFILE.email}
-              </a>
-              <a
-                href={`tel:${PROFILE.phone}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium whitespace-nowrap shadow-2xs transition-all hover:border-sky-300 hover:text-[#0284C7] hover:shadow-sm"
-              >
-                <Phone className="h-3.5 w-3.5 text-[#0284C7]" />
-                {PROFILE.phone}
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium whitespace-nowrap shadow-2xs transition-all hover:border-indigo-300 hover:text-[#3730A3] hover:shadow-sm"
-              >
-                <ExternalLink className="h-3.5 w-3.5 text-[#3730A3]" />
-                LinkedIn
-              </a>
-            </div>
-
-            {/* Primary & Secondary CTAs */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={PROFILE.resumePath}
-                download="Pranav_Santosh_Rao_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3730A3] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm shadow-indigo-950/15 transition-all hover:bg-indigo-900 hover:shadow-md"
-              >
-                <Download className="h-4 w-4 shrink-0" />
-                Download Resume (PDF)
-              </a>
-              <button
-                type="button"
-                onClick={scrollToProjects}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#3730A3] shadow-sm transition-all hover:border-indigo-300 hover:bg-indigo-50/50 hover:shadow-md"
-              >
-                Explore Project Demos
-                <ArrowDownRight className="h-4 w-4 shrink-0 text-[#0284C7]" />
-              </button>
-            </div>
-          </div>
-
-          {/* Right: Career & Education Card */}
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-md shadow-indigo-950/5">
-              <div className="h-1.5 bg-gradient-to-r from-[#3730A3] via-[#0284C7] to-slate-400" />
-              <div className="p-5 sm:p-6">
-                <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                  <h2 className="text-xs font-bold tracking-wider text-[#3730A3] uppercase">
-                    Career &amp; Education
-                  </h2>
-                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#059669]">
-                    Live Resume Hub
-                  </span>
-                </div>
-
-                <div className="mt-4 divide-y divide-slate-200/80">
-                  {/* Row 1: Experience */}
-                  <div className="pb-4">
-                    <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-slate-500 uppercase">
-                      <Briefcase className="h-3.5 w-3.5 text-[#3730A3]" />
-                      Experience
-                    </div>
-                    <div className="mt-1.5 text-sm font-semibold text-slate-900">
-                      Technical Lead – AI (Jul 2026 – Present) &amp; Web Developer Intern (Dec 2025 – Jun 2026) at{' '}
-                      <a
-                        href={VTAG_COMPANY.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[#0284C7] hover:underline"
-                      >
-                        {VTAG_COMPANY.name}
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      Full-stack web apps, RAG/scraping pipelines, Docker, CI/CD, and AWS hosting.
-                    </p>
-                  </div>
-
-                  {/* Row 2: Education */}
-                  <div className="py-4">
-                    <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-slate-500 uppercase">
-                      <GraduationCap className="h-3.5 w-3.5 text-[#059669]" />
-                      Education
-                    </div>
-                    <div className="mt-1.5 text-sm font-semibold text-slate-900">
-                      B.Tech (CSE-AIML), Malla Reddy University (2022–2026, CGPA: 8.73)
-                    </div>
-                    <div className="mt-0.5 text-xs text-slate-600">
-                      Intermediate: Sri Chaitanya Junior College (89.2%)
-                    </div>
-                  </div>
-
-                  {/* Row 3: Portfolio Scope */}
-                  <div className="pt-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-slate-500 uppercase">
-                        <Layers className="h-3.5 w-3.5 text-[#0284C7]" />
-                        Portfolio Scope
-                      </div>
-                      <button
-                        type="button"
-                        onClick={scrollToProjects}
-                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#3730A3] hover:underline"
-                      >
-                        Jump to Demos
-                        <ArrowDownRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                    <div className="mt-1.5 text-sm font-semibold text-slate-900">
-                      6 Interactive Demos
-                    </div>
-                    <div className="mt-0.5 text-xs text-slate-600">
-                      4 VTAG enterprise systems + 2 academic/backend builds
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <p className="mt-2 text-center font-mono text-[11px] font-medium text-[#64748B]">
+                Hyderabad, India
+              </p>
             </div>
           </div>
         </div>
