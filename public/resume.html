@@ -16,36 +16,36 @@
 
     body {
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: #e5e7eb;
-      color: #1f2937;
-      font-size: 10.5pt;
-      line-height: 1.45;
-      padding: 72px 16px 48px 16px;
+      background-color: #e2e8f0;
+      color: #111827;
+      font-size: 9.6pt;
+      line-height: 1.38;
+      padding: 68px 16px 40px 16px;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fixed Top Floating Toolbar (Hidden on Print) */
+    /* Fixed Floating Toolbar (Hidden on Print) */
     .toolbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1000;
-      background-color: #1e3a5f;
-      color: #ffffff;
-      padding: 12px 24px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 10px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
     }
 
     .toolbar-tip {
-      font-size: 9.5pt;
+      font-size: 9pt;
       line-height: 1.35;
-      color: #e2e8f0;
+      color: #cbd5e1;
     }
 
     .toolbar-tip strong {
@@ -53,82 +53,89 @@
     }
 
     .print-btn {
-      background-color: #2563eb;
+      background-color: #4338ca;
       color: #ffffff;
       border: none;
-      padding: 9px 20px;
+      padding: 8px 18px;
       border-radius: 6px;
       font-family: inherit;
-      font-size: 10pt;
+      font-size: 9.5pt;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.15s ease;
     }
 
     .print-btn:hover {
-      background-color: #1d4ed8;
+      background-color: #3730a3;
     }
 
-    .print-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* A4 Single-Column Paper Sheets */
+    /* A4 Single-Column ATS-Safe Paper Sheets */
     .page {
       width: 100%;
       max-width: 8.27in;
-      min-height: 11.69in;
-      margin: 0 auto 28px auto;
+      margin: 0 auto 24px auto;
       background-color: #ffffff;
-      padding: 0.55in 0.58in;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-      border-radius: 4px;
+      padding: 0.42in 0.5in;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+      border-radius: 3px;
     }
 
     /* Header */
     header {
-      border-bottom: 2.5px solid #1e3a5f;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      border-bottom: 2px solid #1e293b;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     h1 {
-      font-size: 23pt;
+      font-size: 20.5pt;
       font-weight: 800;
-      color: #1e3a5f;
-      letter-spacing: 0.5px;
-      line-height: 1.15;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
     }
 
     .role-subtitle {
-      font-size: 12.5pt;
+      font-size: 11pt;
       font-weight: 600;
-      color: #1f2937;
-      margin-top: 4px;
-      letter-spacing: 0.2px;
+      color: #4338ca;
     }
 
     .contact-line {
-      margin-top: 8px;
-      font-size: 9.5pt;
-      color: #4b5563;
-      line-height: 1.45;
+      margin-top: 6px;
+      font-size: 8.7pt;
+      color: #475569;
+      line-height: 1.4;
     }
 
     .contact-line a {
-      color: #1e3a5f;
+      color: #1e293b;
       text-decoration: none;
       font-weight: 500;
     }
 
     .contact-line a:hover {
+      color: #4338ca;
       text-decoration: underline;
+    }
+
+    .sep {
+      color: #94a3b8;
+      margin: 0 5px;
     }
 
     /* Section Structure */
     section {
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     section:last-child {
@@ -136,203 +143,209 @@
     }
 
     h2 {
-      font-size: 11pt;
+      font-size: 9.8pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.85px;
-      color: #1e3a5f;
-      border-bottom: 1.25px solid #1e3a5f;
-      padding-bottom: 3px;
-      margin-bottom: 11px;
+      letter-spacing: 0.8px;
+      color: #0f172a;
+      border-bottom: 1.25px solid #cbd5e1;
+      padding-bottom: 2.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-note {
+      font-size: 8pt;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #64748b;
     }
 
     p {
-      font-size: 10.5pt;
+      font-size: 9.4pt;
       color: #1f2937;
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
     /* Skills */
-    .skills-block {
+    .skills-grid {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
-    .skill-item {
-      font-size: 10.5pt;
-      line-height: 1.45;
+    .skill-row {
+      font-size: 9.2pt;
+      line-height: 1.38;
       color: #1f2937;
     }
 
-    .skill-item strong {
-      color: #1e3a5f;
+    .skill-row strong {
+      color: #0f172a;
       font-weight: 700;
     }
 
     /* Experience & Projects */
     .entry {
-      margin-bottom: 16px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .entry:last-child {
       margin-bottom: 0;
     }
 
-    .entry-title-row {
-      font-size: 10.8pt;
+    .entry-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-size: 9.9pt;
       font-weight: 700;
-      color: #1e3a5f;
-      line-height: 1.32;
+      color: #0f172a;
+      line-height: 1.28;
     }
 
     .entry-meta {
+      font-size: 8.6pt;
       font-weight: 500;
-      color: #4b5563;
-      font-size: 9.8pt;
+      color: #475569;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .tech-line {
-      font-size: 9.6pt;
-      color: #4b5563;
-      margin-top: 2px;
-      margin-bottom: 5px;
-      line-height: 1.38;
+    .entry-sub {
+      font-size: 8.7pt;
+      color: #475569;
+      margin-top: 1.5px;
+      line-height: 1.32;
     }
 
-    .tech-line strong {
-      color: #1f2937;
+    .entry-sub strong {
+      color: #1e293b;
       font-weight: 600;
     }
 
-    /* Key Feature Pill Tags (ATS-parseable inline text) */
-    .features-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      margin: 4px 0 6px 0;
+    .entry-sub a {
+      color: #4338ca;
+      text-decoration: none;
     }
 
-    .features-label {
-      font-size: 9pt;
-      font-weight: 700;
-      color: #1e3a5f;
-      margin-right: 2px;
+    .entry-sub a:hover {
+      text-decoration: underline;
     }
 
-    .feature-pill {
-      display: inline-block;
-      font-size: 8.5pt;
-      font-weight: 600;
-      color: #1e3a5f;
-      background-color: #eef3f8;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      padding: 1.5px 7px;
-      line-height: 1.3;
+    .project-entry {
+      padding-left: 9px;
+      border-left: 2px solid #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .project-entry.featured {
+      border-left-color: #4338ca;
+    }
+
+    .project-entry.research {
+      border-left-color: #0f766e;
     }
 
     ul {
-      padding-left: 18px;
-      margin-top: 4px;
+      padding-left: 16px;
+      margin-top: 3.5px;
     }
 
     li {
-      font-size: 10.5pt;
+      font-size: 9.15pt;
       color: #1f2937;
-      margin-bottom: 3.5px;
-      line-height: 1.45;
+      margin-bottom: 2.2px;
+      line-height: 1.36;
     }
 
     li:last-child {
       margin-bottom: 0;
     }
 
-    /* Page 2 Spacing Tuning for Balanced 2-Page Fit */
-    .page-two {
-      padding: 0.48in 0.56in;
+    .metrics-inline {
+      color: #0f766e;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
 
-    .page-two section {
-      margin-bottom: 14px;
+    /* Group Subheaders on Page 2 */
+    .project-group-label {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #4338ca;
+      margin: 4px 0 6px 0;
     }
 
-    .page-two .entry {
-      margin-bottom: 12px;
-    }
-
-    .page-two li {
-      font-size: 9.8pt;
-      line-height: 1.38;
-      margin-bottom: 2.5px;
-    }
-
-    .page-two .entry-title-row {
-      font-size: 10.4pt;
-    }
-
-    .page-two .tech-line {
-      font-size: 9.3pt;
-    }
-
-    .page-two .feature-pill {
-      font-size: 8.2pt;
-      padding: 1px 6px;
+    .project-group-label.academic {
+      color: #0f766e;
+      margin-top: 10px;
     }
 
     /* Education */
-    .edu-list {
-      padding-left: 18px;
-      margin-top: 2px;
-    }
-
-    .edu-list li {
-      font-size: 10.2pt;
-      color: #1f2937;
-      margin-bottom: 3.5px;
-      line-height: 1.42;
-    }
-
-    .cert-list {
+    .edu-row {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-      list-style: none;
-    }
-
-    .cert-list li {
-      display: grid;
-      grid-template-columns: minmax(0, 2.3fr) minmax(110px, 1fr) minmax(90px, 0.8fr);
-      gap: 10px;
+      justify-content: space-between;
       align-items: baseline;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 4px;
+      gap: 10px;
       font-size: 9.2pt;
+      margin-bottom: 3px;
       color: #1f2937;
-      line-height: 1.35;
     }
 
-    .cert-list li:last-child {
-      border-bottom: 0;
+    .edu-row strong {
+      color: #0f172a;
     }
 
-    .cert-list a {
-      color: #1e3a5f;
-      text-decoration: none;
+    /* Certifications (Compact 2-Column ATS-Safe Grid) */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 18px;
+      margin-top: 4px;
     }
 
-    .cert-list a:hover {
-      text-decoration: underline;
+    .cert-item {
+      font-size: 8.75pt;
+      line-height: 1.32;
+      color: #1f2937;
     }
 
-    .cert-issuer {
-      color: #374151;
+    .cert-item strong {
+      color: #0f172a;
       font-weight: 600;
     }
 
-    .cert-platform {
-      color: #6b7280;
+    .cert-item span {
+      color: #64748b;
+    }
+
+    .cert-footer-link {
+      margin-top: 6px;
+      font-size: 8.5pt;
+      color: #475569;
+    }
+
+    .cert-footer-link a {
+      color: #4338ca;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cert-footer-link a:hover {
+      text-decoration: underline;
     }
 
     /* Print Configuration */
@@ -355,17 +368,12 @@
       .page {
         width: 100%;
         max-width: none;
-        min-height: 0;
         margin: 0;
-        padding: 0.5in 0.55in;
+        padding: 0.42in 0.48in;
         box-shadow: none;
         border-radius: 0;
         page-break-after: always;
         break-after: page;
-      }
-
-      .page-two {
-        padding: 0.46in 0.55in;
       }
 
       .page:last-child {
@@ -373,9 +381,14 @@
         break-after: auto;
       }
 
-      .feature-pill {
-        background-color: #eef3f8 !important;
-        border-color: #cbd5e1 !important;
+      .project-entry.featured {
+        border-left-color: #4338ca !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .project-entry.research {
+        border-left-color: #0f766e !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -384,44 +397,43 @@
 </head>
 <body>
 
-  <!-- Fixed Top Floating Toolbar (Hidden When Printing) -->
+  <!-- Floating Toolbar (Hidden When Printing) -->
   <div class="toolbar">
     <div class="toolbar-tip">
-      <strong>PDF Export Tip:</strong> Destination: Save as PDF &bull; Margins: None &bull; Uncheck Headers &amp; footers &bull; Enable Background graphics
+      <strong>PDF Export Tip:</strong> Destination: Save as PDF &bull; Paper: A4 &bull; Margins: None &bull; Uncheck Headers &amp; footers &bull; Enable Background graphics
     </div>
     <button class="print-btn" type="button" onclick="window.print()">Print / Save as PDF</button>
   </div>
 
-  <!-- PAGE 1 -->
+  <!-- PAGE 1: IDENTITY, SUMMARY, SKILLS, EXPERIENCE, FLAGSHIP PROJECTS -->
   <main class="page">
     <header>
-      <h1>PRANAV SANTOSH RAO</h1>
-      <div class="role-subtitle">Full Stack &amp; AI Engineer</div>
+      <div class="name-row">
+        <h1>PRANAV SANTOSH RAO</h1>
+        <div class="role-subtitle">Full Stack &amp; AI Engineer</div>
+      </div>
       <div class="contact-line">
-        Hyderabad, Telangana, India &nbsp;|&nbsp; 8096384933 &nbsp;|&nbsp;
-        <a href="mailto:pranavsantoshrao@gmail.com">pranavsantoshrao@gmail.com</a> &nbsp;|&nbsp;
-        <a href="https://www.linkedin.com/in/pranav-santosh-rao-27825a444" target="_blank" rel="noopener noreferrer">linkedin.com/in/pranav-santosh-rao-27825a444</a> &nbsp;|&nbsp;
-        <a href="https://pranav200415.github.io/potfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        Hyderabad, Telangana, India<span class="sep">|</span>8096384933<span class="sep">|</span><a href="mailto:pranavsantoshrao@gmail.com">pranavsantoshrao@gmail.com</a><br>
+        <a href="https://github.com/pranav200415" target="_blank" rel="noopener noreferrer">github.com/pranav200415</a><span class="sep">|</span><a href="https://www.linkedin.com/in/pranav-santosh-rao-27825a444" target="_blank" rel="noopener noreferrer">linkedin.com/in/pranav-santosh-rao-27825a444</a><span class="sep">|</span><a href="https://pranav200415.github.io/potfolio/" target="_blank" rel="noopener noreferrer">pranav200415.github.io/potfolio</a>
       </div>
     </header>
 
     <section>
       <h2>Professional Summary</h2>
       <p>
-        Full Stack &amp; AI Engineer with hands-on experience designing, building, and deploying end-to-end web applications, multi-tenant enterprise platforms, RAG/LLM pipelines, CI/CD automation, Docker containers, and AWS cloud infrastructure. Experienced with AI-assisted coding workflows and delivering scalable software across React.js, Next.js, Angular 16, Node.js, NestJS, Fastify, Python, FastAPI, PostgreSQL, and Prisma ORM.
+        Full Stack &amp; AI Engineer delivering end-to-end enterprise web applications, multi-tenant platforms, RAG/scraping pipelines, APIs, and Docker/AWS deployments. Experienced across React.js, Next.js, Angular 16, Node.js, NestJS, Fastify, Python, FastAPI, Flask, PostgreSQL, MySQL, and vector search (Qdrant, FAISS), with peer-reviewed research accepted for oral presentation at EAMCON 2026.
       </p>
     </section>
 
     <section>
       <h2>Technical Skills</h2>
-      <div class="skills-block">
-        <div class="skill-item"><strong>Languages:</strong> TypeScript, JavaScript, Python, Java, SQL</div>
-        <div class="skill-item"><strong>Frontend:</strong> React.js, Next.js, Angular 16, PrimeNG, Tailwind CSS, HTML5, CSS</div>
-        <div class="skill-item"><strong>Backend &amp; APIs:</strong> Node.js, NestJS, Fastify, Python, FastAPI, Flask, GraphQL, REST APIs, Microservices, SSE, JWT, RBAC, Google OAuth</div>
-        <div class="skill-item"><strong>Databases &amp; Vector Stores:</strong> PostgreSQL, Prisma ORM, Redis, Qdrant, FAISS, Spring Data JPA</div>
-        <div class="skill-item"><strong>AI &amp; RAG Systems:</strong> Retrieval-Augmented Generation (RAG), Hybrid Dense/Sparse Retrieval, Cohere Embeddings, Reranking, Ollama, AWS Textract OCR, Citation Grounding, AI-Assisted Coding Workflows</div>
-        <div class="skill-item"><strong>Cloud, CI/CD &amp; Hosting:</strong> AWS (EC2, ECR, S3, RDS, Cognito, WAF, IAM, Secrets Manager, SSM, Route 53, Amplify), Docker, Docker Compose, GitHub Actions, Caddy</div>
-        <div class="skill-item"><strong>Integrations &amp; Tools:</strong> Razorpay, MSG91, Git/GitHub, Jira</div>
+      <div class="skills-grid">
+        <div class="skill-row"><strong>Languages:</strong> TypeScript, JavaScript, Python, Java, SQL</div>
+        <div class="skill-row"><strong>Frontend:</strong> React.js, Next.js, Angular 16, PrimeNG, Tailwind CSS, HTML5, CSS</div>
+        <div class="skill-row"><strong>Backend &amp; APIs:</strong> Node.js, NestJS, Fastify, Python, FastAPI, Flask, GraphQL, REST APIs, Microservices, SSE, JWT, RBAC, Google OAuth</div>
+        <div class="skill-row"><strong>Databases &amp; Vector Stores:</strong> PostgreSQL, MySQL, Prisma ORM, Redis, Qdrant, FAISS, Spring Data JPA</div>
+        <div class="skill-row"><strong>AI &amp; RAG Systems:</strong> Retrieval-Augmented Generation (RAG), Legal Data Web Scraping, Hybrid Dense/Sparse Retrieval, Sentence-BERT, Cohere Embeddings, Reranking, Ollama, AWS Textract OCR, Citation Grounding</div>
+        <div class="skill-row"><strong>Cloud, DevOps &amp; Tools:</strong> AWS (EC2, ECR, S3, RDS, Cognito, WAF, IAM, Secrets Manager, SSM, Route 53, Amplify), Docker, Docker Compose, GitHub Actions, Caddy, Razorpay, MSG91, Git/GitHub, Jira</div>
       </div>
     </section>
 
@@ -429,195 +441,155 @@
       <h2>Professional Experience</h2>
 
       <article class="entry">
-        <div class="entry-title-row">
-          Technical Lead – AI <span class="entry-meta">&nbsp;|&nbsp; VTAG Software Solutions LLP (July 2026 – Present)</span>
+        <div class="entry-header">
+          <div class="entry-title">Technical Lead – AI · <a href="https://vtagsoftware.com/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">VTAG Software Solutions LLP</a></div>
+          <div class="entry-meta">Jul 2026 – Present</div>
         </div>
         <ul>
-          <li>Lead architecture and full-stack delivery of multi-tenant enterprise web platforms and AI/RAG systems spanning frontend UI, backend microservices, databases, CI/CD pipelines, and AWS cloud hosting.</li>
-          <li>Automate Docker image builds and AWS deployments (ECR, EC2, S3, Route 53, Caddy, SSM) using GitHub Actions and accelerate engineering velocity with AI-assisted coding workflows.</li>
+          <li>Lead end-to-end delivery across multi-tenant enterprise web applications, RAG and scraping pipelines, backend APIs, and Docker/AWS deployments.</li>
+          <li>Automate Docker image builds and cloud deployments via GitHub Actions, improving release consistency across staging and production environments.</li>
+          <li>Own technical architecture reviews, schema design, RBAC security boundaries, and AI-assisted engineering workflows.</li>
         </ul>
       </article>
 
       <article class="entry">
-        <div class="entry-title-row">
-          Web Developer Intern <span class="entry-meta">&nbsp;|&nbsp; VTAG Software Solutions LLP (December 2025 – June 2026)</span>
+        <div class="entry-header">
+          <div class="entry-title">Web Developer Intern · <a href="https://vtagsoftware.com/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">VTAG Software Solutions LLP</a></div>
+          <div class="entry-meta">Dec 2025 – Jun 2026</div>
         </div>
-        <div class="tech-line"><strong>Certificate:</strong> <a href="./certificates/intenship%20certificate%20.pdf" target="_blank" rel="noopener noreferrer">View internship certificate</a></div>
         <ul>
-          <li>Contributed to full-stack enterprise web applications using React.js, Next.js, Node.js, GraphQL, Prisma ORM, PostgreSQL, and AWS fundamentals.</li>
-          <li>Built REST/GraphQL endpoints, relational schema updates, reusable UI components, and bug fixes across the SDLC.</li>
-          <li>Supported containerized staging environments, release verification, and cloud deployment setup.</li>
+          <li>Built full-stack enterprise features using React.js, Next.js, Node.js, GraphQL, Prisma ORM, and PostgreSQL.</li>
+          <li>Developed REST/GraphQL endpoints, relational schema migrations, reusable UI components, and containerized staging setups.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>
+        <span>Selected Projects</span>
+        <span class="section-note">Enterprise product names omitted for confidentiality</span>
+      </h2>
+
+      <div class="project-group-label">Enterprise Platforms · VTAG Software Solutions LLP</div>
+
+      <article class="entry project-entry featured">
+        <div class="entry-header">
+          <div class="entry-title">Enterprise GST Litigation &amp; Advisory RAG</div>
+          <div class="entry-meta">Operational Agent &amp; Scraping</div>
+        </div>
+        <div class="entry-sub"><strong>Stack:</strong> Next.js, React, TypeScript, FastAPI, Python, PostgreSQL, Redis, Qdrant, Cohere Embeddings, AWS Textract OCR, Docker</div>
+        <ul>
+          <li>Scoped and delivered the Operational Intelligence Agent and legal data web scraping pipeline powering automated GST statute/case-law ingestion.</li>
+          <li>Built hybrid vector and keyword retrieval with Qdrant, metadata filtering, query expansion, reranking, and citation/PII grounding checks.</li>
+          <li>Integrated streaming FastAPI SSE responses, multi-tenant access controls, rate limiting, and Next.js dashboard workflows with DOCX export.</li>
+        </ul>
+      </article>
+
+      <article class="entry project-entry">
+        <div class="entry-header">
+          <div class="entry-title">Enterprise Material Management Platform</div>
+          <div class="entry-meta">Full Stack</div>
+        </div>
+        <div class="entry-sub"><strong>Stack:</strong> Angular 16, PrimeNG, TypeScript, NestJS, Python/Flask, Prisma ORM, PostgreSQL, JWT, RBAC, Docker</div>
+        <ul>
+          <li>Delivered Angular UI workflows and NestJS microservice APIs spanning material requests, RFQs, quotation comparisons, purchase orders, invoices, and inventory.</li>
+          <li>Implemented configurable role-based approval routing with task delegation, due dates, automatic escalations, and email/in-app notifications.</li>
         </ul>
       </article>
     </section>
   </main>
 
-  <!-- PAGE 2 -->
-  <main class="page page-two">
+  <!-- PAGE 2: REMAINING PROJECTS, RESEARCH, EDUCATION, CERTIFICATIONS -->
+  <main class="page">
     <section>
-      <h2>Key Enterprise &amp; Academic Projects</h2>
+      <h2>
+        <span>Selected Projects (Continued)</span>
+        <span class="section-note">Enterprise &amp; academic engineering work</span>
+      </h2>
 
-      <article class="entry">
-        <div class="entry-title-row">
-          1. CA–RAG AI: Enterprise GST Litigation &amp; Advisory Platform <span class="entry-meta">&nbsp;(Confidential Product at VTAG Software Solutions LLP)</span>
+      <div class="project-group-label">Enterprise Platforms · VTAG Software Solutions LLP</div>
+
+      <article class="entry project-entry">
+        <div class="entry-header">
+          <div class="entry-title">Enterprise Document Management Vault</div>
+          <div class="entry-meta">Full Stack</div>
         </div>
-        <div class="tech-line"><strong>Tech Stack:</strong> Next.js, React, TypeScript, Tailwind CSS, FastAPI, Python, PostgreSQL, Redis, Qdrant, Cohere Embeddings, AWS Textract OCR, Docker, SSE</div>
-        <div class="features-row">
-          <span class="features-label">Key Features:</span>
-          <span class="feature-pill">Hybrid Dense/Sparse RAG</span>
-          <span class="feature-pill">Citation Grounding</span>
-          <span class="feature-pill">OCR SCN Extraction</span>
-          <span class="feature-pill">Multi-Tenant ACLs</span>
-          <span class="feature-pill">Hash-Chained Audit Logs</span>
-          <span class="feature-pill">DOCX Export</span>
-        </div>
+        <div class="entry-sub"><strong>Stack:</strong> React, TypeScript, Tailwind CSS, Node.js, Fastify, Prisma ORM, PostgreSQL, Amazon S3, Docker</div>
         <ul>
-          <li>Designed and built a multi-tenant RAG platform enabling CAs and tax advocates to analyze GST notices, retrieve statutes/case law, and generate evidence-backed litigation drafts.</li>
-          <li>Implemented hybrid vector and keyword retrieval with Qdrant, metadata filtering, query expansion, reranking, and automated validators for citations, limitation, penalties, and PII.</li>
-          <li>Delivered streaming FastAPI SSE responses, tenant isolation, rate limiting, usage metering, and a Next.js practitioner dashboard with formatted DOCX pleading export.</li>
+          <li>Built a multi-tenant document vault with organization hierarchy (company/branch/department), version history, approval locks, and archive/restore flows.</li>
+          <li>Implemented tenant-scoped metadata encryption via AWS Secrets Manager, secure file streaming without exposing storage paths, and revocable expiring public links.</li>
+          <li>Delivered Director/Admin governance dashboards, full audit trails, and automated QA/production CI/CD pipelines with GitHub Actions and Docker.</li>
         </ul>
       </article>
 
-      <article class="entry">
-        <div class="entry-title-row">
-          2. Enterprise Material Management &amp; Procurement Platform <span class="entry-meta">&nbsp;(Confidential Product at VTAG Software Solutions LLP)</span>
+      <article class="entry project-entry">
+        <div class="entry-header">
+          <div class="entry-title">Enterprise Real Estate Platform</div>
+          <div class="entry-meta">Full Stack</div>
         </div>
-        <div class="tech-line"><strong>Tech Stack:</strong> Angular 16, PrimeNG, TypeScript, NestJS, Node.js, Python/Flask, Prisma ORM, PostgreSQL, JWT, RBAC, Docker, AWS (EC2, ECR, SSM), GitHub Actions</div>
-        <div class="features-row">
-          <span class="features-label">Key Features:</span>
-          <span class="feature-pill">Multi-Tenant SaaS</span>
-          <span class="feature-pill">PR/RFQ/PO Lifecycle</span>
-          <span class="feature-pill">Escalation Workflows</span>
-          <span class="feature-pill">Bulk Property Gen</span>
-          <span class="feature-pill">Excel Import/Export</span>
-          <span class="feature-pill">Inventory Analytics</span>
-        </div>
+        <div class="entry-sub"><strong>Stack:</strong> Next.js, TypeScript, NestJS, GraphQL, Prisma ORM, PostgreSQL, Redis, Razorpay, MSG91, Google OAuth</div>
         <ul>
-          <li>Developed Angular UI workflows and backend microservice APIs covering master data, material requests, RFQs, quotation comparisons, purchase orders, invoices, and store inventory.</li>
-          <li>Implemented configurable role-based approval routing with task delegation, due dates, automatic escalations, and email/in-app notifications.</li>
-          <li>Enforced strict tenant-scoped access control and built CI/CD deployment workflows using Docker, Amazon ECR, EC2, SSM, and GitHub Actions.</li>
+          <li>Developed broker subscription, property spotlight promotion, wallet/invoice, lead generation, and campaign management workflows.</li>
+          <li>Integrated Razorpay checkout, recurring billing, refunds, and webhooks alongside MSG91 OTP authentication, transactional SMS, and delivery tracking.</li>
+          <li>Built scalable NestJS GraphQL/REST APIs with Redis-backed session/token revocation and admin billing approval dashboards.</li>
         </ul>
       </article>
 
-      <article class="entry">
-        <div class="entry-title-row">
-          3. Enterprise Document Management Platform <span class="entry-meta">&nbsp;(Confidential Product at VTAG Software Solutions LLP)</span>
+      <div class="project-group-label academic">Academic &amp; Research Projects</div>
+
+      <article class="entry project-entry research">
+        <div class="entry-header">
+          <div class="entry-title">NyayaSetu – Indian Legal Assistant</div>
+          <div class="entry-meta">Dec 2025 – Mar 2026</div>
         </div>
-        <div class="tech-line"><strong>Tech Stack:</strong> React, TypeScript, Tailwind CSS, Node.js, Fastify, Prisma ORM, PostgreSQL, Amazon S3, AWS (EC2, ECR, IAM, Secrets Manager, SSM), Docker, GitHub Actions</div>
-        <div class="features-row">
-          <span class="features-label">Key Features:</span>
-          <span class="feature-pill">Multi-Tenant Vault</span>
-          <span class="feature-pill">Version History</span>
-          <span class="feature-pill">Approval Locks</span>
-          <span class="feature-pill">Expiring Public Links</span>
-          <span class="feature-pill">Encrypted Metadata</span>
-          <span class="feature-pill">Audit Trail</span>
-        </div>
+        <div class="entry-sub"><strong>Stack:</strong> Angular, Flask, Python, Sentence-BERT, FAISS, MySQL fact resolver, Ollama</div>
         <ul>
-          <li>Built a secure multi-tenant web document vault with organization hierarchy (company/branch/department), role-based review queues, bulk approvals, version locks, and archive/restore flows.</li>
-          <li>Implemented tenant-specific metadata encryption with AWS Secrets Manager, secure file streaming without exposing storage paths, and revocable expiring public links.</li>
-          <li>Delivered Director/Admin governance dashboards and automated QA/production CI/CD deployments via GitHub Actions, Docker, ECR, EC2, and SSM.</li>
+          <li>Built a statute-aware legal RAG assistant combining FAISS semantic retrieval, a deterministic MySQL fact resolver, and local LLM generation via Ollama with source traceability.</li>
+          <li>Evaluated BM25 vs. FAISS retrieval: <span class="metrics-inline">Accuracy@1 (0.00 vs. 0.40) · Precision (0.62 vs. 0.81) · Recall (0.55 vs. 0.76)</span>.</li>
+          <li><strong>Research Recognition:</strong> Accepted for oral presentation at <strong>EAMCON 2026</strong>, Shinawatra University, Thailand (Jul 8–10, 2026).</li>
         </ul>
       </article>
 
-      <article class="entry">
-        <div class="entry-title-row">
-          4. Enterprise Real Estate Subscription &amp; Campaign Platform <span class="entry-meta">&nbsp;(VTAG Software Solutions LLP)</span>
+      <article class="entry project-entry">
+        <div class="entry-header">
+          <div class="entry-title">Employee Management REST API</div>
+          <div class="entry-meta">Backend Project</div>
         </div>
-        <div class="tech-line"><strong>Tech Stack:</strong> Next.js, React, TypeScript, NestJS, GraphQL, Prisma ORM, PostgreSQL, Redis, AWS (S3, EC2, Amplify, Secrets Manager), Docker, Razorpay, MSG91, Google OAuth</div>
-        <div class="features-row">
-          <span class="features-label">Key Features:</span>
-          <span class="feature-pill">Broker Subscriptions</span>
-          <span class="feature-pill">Spotlight Promotions</span>
-          <span class="feature-pill">Razorpay Webhooks</span>
-          <span class="feature-pill">MSG91 OTP/SMS</span>
-          <span class="feature-pill">Wallet &amp; Invoices</span>
-          <span class="feature-pill">Lead Management</span>
-        </div>
+        <div class="entry-sub"><strong>Stack:</strong> Java 21, Spring Boot, Spring Data JPA, PostgreSQL, Docker, Docker Compose</div>
         <ul>
-          <li>Developed a full-stack web platform for broker subscriptions, property spotlight promotions, lead generation, billing, and campaign operations.</li>
-          <li>Integrated Razorpay for checkout, recurring billing, wallet recharge, refunds, invoices, and webhooks; integrated MSG91 for OTP auth, transactional SMS, email campaigns, and delivery tracking.</li>
-          <li>Built scalable NestJS GraphQL/REST APIs with Redis-backed session/token revocation and admin billing/approval dashboards.</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-title-row">
-          5. NyayaSetu – AI-Powered Indian Legal Assistant <span class="entry-meta">&nbsp;(Academic Project | Dec 2025 – Mar 2026)</span>
-        </div>
-        <div class="tech-line"><strong>Tech Stack:</strong> Python, FastAPI, Flask, RAG, FAISS, Embeddings, Ollama, REST APIs</div>
-        <div class="features-row">
-          <span class="features-label">Key Features:</span>
-          <span class="feature-pill">Statute-Aware RAG</span>
-          <span class="feature-pill">FAISS Vector Search</span>
-          <span class="feature-pill">Local LLM (Ollama)</span>
-          <span class="feature-pill">Source Traceability</span>
-        </div>
-        <ul>
-          <li>Built a Python RAG application for answering questions on Indian law (Constitution of India and extensible Acts) using document ingestion, embeddings, and FAISS similarity search.</li>
-          <li>Integrated local LLM workflows via Ollama and mapped source documents directly to generated answers for traceability and reliability.</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-title-row">
-          6. Employee Management REST API <span class="entry-meta">&nbsp;(Academic / Backend Project)</span>
-        </div>
-        <div class="tech-line"><strong>Tech Stack:</strong> Java 21, Spring Boot, Spring Data JPA, PostgreSQL, Docker</div>
-        <div class="features-row">
-          <span class="features-label">Key Features:</span>
-          <span class="feature-pill">Layered Architecture</span>
-          <span class="feature-pill">CRUD REST APIs</span>
-          <span class="feature-pill">Request Validation</span>
-          <span class="feature-pill">Exception Handling</span>
-          <span class="feature-pill">Dockerized Setup</span>
-        </div>
-        <ul>
-          <li>Built a layered Controller–Service–Repository REST API with request validation, DTO mapping, and centralized exception handling for employee record management.</li>
-          <li>Containerized the service and database workflow using Docker for consistent local and staging builds.</li>
+          <li>Engineered a layered Controller–Service–Repository REST API with DTO mapping, request validation, and centralized exception handling.</li>
+          <li>Containerized the application and PostgreSQL database using Docker Compose for reproducible local and staging environments.</li>
         </ul>
       </article>
     </section>
 
     <section>
-      <h2>Education &amp; Languages</h2>
-      <ul class="edu-list">
-        <li><strong>B.Tech</strong>, Malla Reddy University (2022 – 2026) &nbsp;|&nbsp; CGPA: 8.73</li>
-        <li><strong>Intermediate</strong>, Sri Chaitanya Junior College (2020 – 2022) &nbsp;|&nbsp; Percentage: 89.2%</li>
-        <li><strong>Languages:</strong> English, Hindi, Telugu</li>
-      </ul>
+      <h2>Education</h2>
+      <div class="edu-row">
+        <div><strong>B.Tech in CSE – AIML</strong>, Malla Reddy University &nbsp;|&nbsp; CGPA: 8.73</div>
+        <div class="entry-meta">2022 – 2026</div>
+      </div>
+      <div class="edu-row">
+        <div><strong>Intermediate</strong>, Sri Chaitanya Junior College &nbsp;|&nbsp; Percentage: 89.2%</div>
+        <div class="entry-meta">2020 – 2022</div>
+      </div>
+      <div class="edu-row" style="margin-top: 4px; color: #475569;">
+        <div><strong>Languages:</strong> English, Hindi, Telugu</div>
+      </div>
     </section>
 
     <section>
       <h2>Selected Certifications</h2>
-      <div class="cert-list" aria-label="Selected certifications">
-        <div class="cert-list-header" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;font-size:8.2pt;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;margin-bottom:2px;">
-          <span>Certificate</span><span>Issuer / Provider</span><span>Platform</span>
-        </div>
-        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
-          <a href="./certificates/NPTEL24CS43S105740121730335302.pdf" target="_blank" rel="noopener noreferrer"><strong>Programming in Java (12-week)</strong></a><span class="cert-issuer">NPTEL</span><span class="cert-platform">NPTEL / SWAYAM</span>
-        </div>
-        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
-          <a href="./certificates/AI%20For%20Everyone.pdf" target="_blank" rel="noopener noreferrer"><strong>AI For Everyone</strong></a><span class="cert-issuer">DeepLearning.AI</span><span class="cert-platform">Coursera</span>
-        </div>
-        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
-          <a href="./certificates/AI%20Workflow_%20Business%20Priorities%20and%20Data%20Ingestion.pdf" target="_blank" rel="noopener noreferrer"><strong>AI Workflow: Business Priorities &amp; Data Ingestion</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
-        </div>
-        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
-          <a href="./certificates/introduction%20to%20Relational%20Databases%20(IBM).pdf" target="_blank" rel="noopener noreferrer"><strong>Introduction to Relational Databases</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
-        </div>
-        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
-          <a href="./certificates/Scalable%20Machine%20Learning%20on%20Big%20Data%20using%20Apache%20Spark.pdf" target="_blank" rel="noopener noreferrer"><strong>Scalable Machine Learning on Big Data using Apache Spark</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
-        </div>
-        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
-          <a href="./certificates/Fundamentals%20of%20Scalable%20Data%20Science.pdf" target="_blank" rel="noopener noreferrer"><strong>Fundamentals of Scalable Data Science</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
-        </div>
-        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;border-bottom:1px solid #e5e7eb;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
-          <a href="./certificates/Data%20Analytics%20Foundations%20Turn%20Data%20into.pdf" target="_blank" rel="noopener noreferrer"><strong>Data Analytics Foundations: Turn Data into Insights</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
-        </div>
-        <div class="cert-list-row" style="display:grid;grid-template-columns:minmax(0,2.3fr) minmax(110px,1fr) minmax(90px,.8fr);gap:10px;align-items:baseline;padding-bottom:4px;font-size:9.2pt;line-height:1.35;">
-          <a href="./certificates/Introduction%20to%20Cybersecurity%20Tools.pdf" target="_blank" rel="noopener noreferrer"><strong>Introduction to Cybersecurity Tools &amp; Cyberattacks</strong></a><span class="cert-issuer">IBM</span><span class="cert-platform">Coursera</span>
-        </div>
+      <div class="cert-grid">
+        <div class="cert-item"><strong>Programming in Java (12-week)</strong> <span>· NPTEL</span></div>
+        <div class="cert-item"><strong>AI For Everyone</strong> <span>· DeepLearning.AI (Coursera)</span></div>
+        <div class="cert-item"><strong>AI Workflow: Business Priorities &amp; Data Ingestion</strong> <span>· IBM</span></div>
+        <div class="cert-item"><strong>Introduction to Relational Databases</strong> <span>· IBM (Coursera)</span></div>
+        <div class="cert-item"><strong>Data Analytics Foundations</strong> <span>· IBM (Coursera)</span></div>
+        <div class="cert-item"><strong>Introduction to Cybersecurity Tools</strong> <span>· IBM (Coursera)</span></div>
+      </div>
+      <div class="cert-footer-link">
+        Full verified list of 16 certifications: <a href="https://pranav200415.github.io/potfolio/#/certifications" target="_blank" rel="noopener noreferrer">pranav200415.github.io/potfolio/#/certifications</a>
       </div>
     </section>
   </main>
