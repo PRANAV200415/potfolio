@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, GitBranch, ExternalLink, Mail } from 'lucide-react';
 import { PROFILE, VTAG_COMPANY } from '../data/profile';
+import { HireContact } from './HireContact';
 
 type ProofTab = 'role' | 'stack' | 'paper';
 
@@ -187,6 +188,9 @@ export function HeroResume() {
                     <span>
                       Multi-tenant web apps, RAG &amp; scraping pipelines, APIs, and Docker/AWS delivery
                     </span>
+                  </div>
+                  <div className="flex justify-end pt-1">
+                    <HireContact />
                   </div>
                 </div>
               )}

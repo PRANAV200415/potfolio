@@ -11,7 +11,7 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
     : certificate.issuer;
 
   return (
-    <div className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 transition-colors hover:border-[#4338CA]/40">
+    <div data-certificate-card className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 transition-colors hover:border-[#4338CA]/40">
       <div>
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1">

@@ -1,0 +1,37 @@
+.project-cat-mascot {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 140px;
+  width: 0;
+  height: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.project-cat-mascot img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Original PNG padding is preserved. The visible paw ends 6px into the border. */
+.project-cat-character {
+  width: 150px;
+  left: -122px;
+  top: 0;
+  transform-origin: 50% 85%;
+}
+
+.project-cat-speech {
+  width: 180px;
+  left: -145px;
+  bottom: -20px;
+  transform-origin: 32% 84%;
+}
+
+@media (min-width: 1500px) {
+  .project-cat-mascot { display: block; }
+}

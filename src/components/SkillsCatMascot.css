@@ -1,0 +1,18 @@
+.skills-cat-mascot, .certification-cat-mascot {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 24px;
+  width: 220px;
+  pointer-events: none;
+}
+.certification-cat-mascot { top: 32px; right: -155px; width: 180px; }
+.skills-cat-mascot img, .certification-cat-mascot img {
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transform-origin: center bottom;
+}
+@media (min-width: 1500px) {
+  .skills-cat-mascot, .certification-cat-mascot { display: block; }
+}

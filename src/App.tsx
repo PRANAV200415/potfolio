@@ -1,7 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { Navbar } from './components/Navbar';
+import { IntroSplash, shouldShowIntro } from './components/IntroSplash';
+import { HireContact } from './components/HireContact';
 import { HomeHub } from './pages/HomeHub';
 import { ProjectDetail } from './pages/ProjectDetail';
 import { CertificationsPage } from './pages/CertificationsPage';
@@ -57,7 +59,32 @@ function AnimatedRoutes() {
 export function App() {
   return (
     <HashRouter>
-      <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F8FAFC] text-[#111827]">
+      <Portfolio />
+    </HashRouter>
+  );
+}
+
+function Portfolio() {
+  const { pathname } = useLocation();
+  const [showIntro, setShowIntro] = useState(() => shouldShowIntro(pathname));
+  const content = useRef<HTMLDivElement>(null);
+  const active = showIntro && pathname === '/';
+
+  useEffect(() => {
+    if (pathname !== '/') setShowIntro(false);
+  }, [pathname]);
+
+  const hadIntro = useRef(active);
+  useEffect(() => {
+    if (hadIntro.current && !active) {
+      content.current?.focus({ preventScroll: true });
+      hadIntro.current = false;
+    }
+  }, [active]);
+
+  return (
+    <>
+      <div ref={content} tabIndex={-1} inert={active} className="flex min-h-screen flex-col overflow-x-clip bg-[#F8FAFC] text-[#111827] focus:outline-none">
         <Navbar />
         <AnimatedRoutes />
         <footer
@@ -95,6 +122,7 @@ export function App() {
                     {PROFILE.phone}
                   </a>
                 </div>
+                <HireContact />
               </div>
 
               <div className="space-y-1.5 text-xs text-[#64748B]">
@@ -146,7 +174,8 @@ export function App() {
           </div>
         </footer>
       </div>
-    </HashRouter>
+      {active && <IntroSplash onDismiss={() => setShowIntro(false)} />}
+    </>
   );
 }
 

@@ -1,4 +1,5 @@
 import { SKILL_GROUPS } from '../data/profile';
+import { SkillsCatMascot } from './SkillsCatMascot';
 
 export function SkillsMatrix() {
   const accentByGroup: Record<string, string> = {
@@ -14,7 +15,8 @@ export function SkillsMatrix() {
       id="skills"
       className="scroll-mt-24 border-t border-[#E2E8F0] bg-[#F8FAFC]"
     >
-      <div className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6">
+      <div className="relative mx-auto max-w-[1180px] px-4 py-14 sm:px-6">
+        <SkillsCatMascot />
         <h2 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-[32px]">
           Technical Skills
         </h2>
@@ -37,7 +39,7 @@ export function SkillsMatrix() {
               </div>
               <div className="flex flex-wrap gap-2 sm:col-span-9">
                 {group.skills.map((skill) => (
-                  <span
+                  <span data-skill-category
                     key={skill}
                     className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 text-sm font-medium text-[#334155]"
                   >

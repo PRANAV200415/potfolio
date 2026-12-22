@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, FileText } from 'lucide-react';
 import { HeroResume } from '../components/HeroResume';
+import { CertificationCatMascot } from '../components/CertificationCatMascot';
+import { MobileMascotGuide } from '../components/MobileMascotGuide';
+import { ProjectCatMascot } from '../components/ProjectCatMascot';
 import { ProjectCard } from '../components/ProjectCard';
 import { SkillsMatrix } from '../components/SkillsMatrix';
 import { CertificateCard } from '../components/CertificateCard';
@@ -18,6 +21,7 @@ export function HomeHub() {
 
   return (
     <div>
+      <MobileMascotGuide />
       {/* 1. Hero (#F8FAFC with subtle ambient wash) */}
       <HeroResume />
 
@@ -54,7 +58,8 @@ export function HomeHub() {
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="relative grid grid-cols-1 gap-5 md:grid-cols-2">
+              <ProjectCatMascot />
               {companyProjects.map((project) => (
                 <ProjectCard key={project.slug} project={project} />
               ))}
@@ -193,7 +198,8 @@ export function HomeHub() {
         id="certifications"
         className="scroll-mt-24 border-t border-[#E2E8F0] bg-[#F8FAFC]"
       >
-        <div className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6">
+        <div className="relative mx-auto max-w-[1180px] px-4 py-14 sm:px-6">
+          <CertificationCatMascot />
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-[32px]">
